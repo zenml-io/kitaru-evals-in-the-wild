@@ -1,0 +1,18 @@
+attribute_accuracy: >
+  Audit every factual claim in the explanation against BOTH the reference title and the recommended
+  title across four classes: genre/subgenre (e.g., musical, slasher, stand-up, docudrama), notable
+  cast, setting/era, and fiction vs. true-story status. Fail if any attribute from the reference
+  title bleeds onto the recommended title, and list EVERY mismatched attribute found—never stop
+  after reporting only the first defect. Valid explanations that accurately contrast different
+  settings (e.g., "trading deep space for a deep-sea habitat") should PASS.
+comparison_validity: >
+  Verify that the claimed similarity genuinely holds for both titles in their metadata. Fail if the
+  explanation overstates similarity across mismatched formats or tones (such as comparing a solo
+  stand-up special to a warm ensemble sitcom, a glossy 1960s heist to a gritty modern procedural, or
+  high-octane racing to an intimate character documentary). Do not fail concise comparisons that
+  accurately highlight shared tone, genre, or themes.
+specificity_helpfulness: >
+  Check that the explanation names at least one concrete shared genre, tone, or theme anchored in
+  the metadata. Fail generic promotional word soup ("unforgettable", "captivating", "full of heart",
+  "the whole family will adore") that could describe almost any title. Concise 1-sentence
+  explanations that name real shared mood or themes should PASS.

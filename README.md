@@ -9,6 +9,7 @@ Each case study lives in its own self-contained folder under `cases/` with its o
 | Case study | Original team & date | Eval pattern | Status |
 |---|---|---|---|
 | [thumbtack-workbench](cases/thumbtack-workbench/README.md) | Thumbtack Engineering (Oct 2026) | Deterministic validators + 11-dimension strict LLM judge (`>= 8.0`, 4-tier QA bands) + LangGraph critique-retry + human audit | Done |
+| [netflix-judge-lifecycle](cases/netflix-judge-lifecycle/README.md) | Netflix TechBlog (Sep 2026) | Human-grounded LLM judge lifecycle: benchmark `dev`/`val` + RART Meta-Judge & Reflector + PydanticAI judge-gated revise-or-drop + weekly HITL drift audit | Done |
 
 ## Setup
 

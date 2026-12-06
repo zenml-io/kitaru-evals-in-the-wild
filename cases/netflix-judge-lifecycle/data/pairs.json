@@ -1,0 +1,268 @@
+[
+  {
+    "pair_id": "pair-01-coastal-vs-city-thriller",
+    "reference_title": {
+      "title": "Low Tide Verdict",
+      "genres": ["Thriller", "Crime Drama"],
+      "tone": ["slow-burn", "quiet dread", "tense"],
+      "setting": "small foggy coastal town in Maine",
+      "notable_cast": ["Hannah Bell", "David Krol"],
+      "themes": ["revenge", "buried secrets", "moral compromise"]
+    },
+    "recommended_title": {
+      "title": "Glass District",
+      "genres": ["Thriller", "Crime Drama"],
+      "tone": ["slow-burn", "quiet dread", "methodical"],
+      "setting": "rain-soaked financial district in Chicago",
+      "notable_cast": ["Nadia Okafor", "Samir Patel"],
+      "themes": ["revenge", "institutional cover-up"]
+    }
+  },
+  {
+    "pair_id": "pair-02-musical-vs-nonmusical-fantasy",
+    "reference_title": {
+      "title": "Starlight Encore",
+      "genres": ["Fantasy", "Musical", "Adventure"],
+      "tone": ["whimsical", "uplifting", "theatrical"],
+      "setting": "enchanted mountain academy",
+      "notable_cast": ["Elena Vance", "Marcus Cho", "Priya Nair"],
+      "themes": ["found family", "coming of age", "song-driven storytelling"]
+    },
+    "recommended_title": {
+      "title": "Lanterns of Mire",
+      "genres": ["Fantasy", "Adventure"],
+      "tone": ["whimsical", "wonder-filled"],
+      "setting": "floating river archipelago",
+      "notable_cast": ["Tomas Lind", "Sora Takahashi"],
+      "themes": ["found family", "magic discovery"]
+    }
+  },
+  {
+    "pair_id": "pair-03-space-vs-deepsea-scifi",
+    "reference_title": {
+      "title": "Orbital Winter",
+      "genres": ["Sci-Fi", "Mystery"],
+      "tone": ["cerebral", "claustrophobic", "atmospheric"],
+      "setting": "deep-space relay station",
+      "notable_cast": ["Anika Rao", "Jonas Berg"],
+      "themes": ["isolation", "unreliable perception", "first contact"]
+    },
+    "recommended_title": {
+      "title": "Submerged Signal",
+      "genres": ["Sci-Fi", "Mystery"],
+      "tone": ["cerebral", "claustrophobic", "eerie"],
+      "setting": "deep-sea research habitat",
+      "notable_cast": ["Liam Gallagher", "Mei Lin"],
+      "themes": ["isolation", "unreliable perception", "scientific hubris"]
+    }
+  },
+  {
+    "pair_id": "pair-04-bistro-vs-newsroom-drama",
+    "reference_title": {
+      "title": "Kitchen Shift",
+      "genres": ["Workplace Drama", "Comedy-Drama"],
+      "tone": ["sharp", "fast-paced", "bittersweet"],
+      "setting": "family-owned bistro in Lyon",
+      "notable_cast": ["Claire Moreau", "Theo Blanc"],
+      "themes": ["ambition", "mentorship", "perfectionism"]
+    },
+    "recommended_title": {
+      "title": "Late Edition",
+      "genres": ["Workplace Drama", "Comedy-Drama"],
+      "tone": ["sharp", "witty", "urgent"],
+      "setting": "independent metro newsroom in Boston",
+      "notable_cast": ["Rachel Kim", "Owen Brooks"],
+      "themes": ["ambition", "mentorship", "deadline pressure"]
+    }
+  },
+  {
+    "pair_id": "pair-05-true-doc-vs-fictional-survival",
+    "reference_title": {
+      "title": "Summit of 1984",
+      "genres": ["Survival Drama", "Docudrama"],
+      "tone": ["harrowing", "inspiring", "grounded"],
+      "setting": "Karakoram mountain expedition",
+      "notable_cast": ["Tariq Shah", "Ben Foster-Cole"],
+      "themes": ["endurance", "true-story rescue", "team loyalty"]
+    },
+    "recommended_title": {
+      "title": "Red Dust Crossing",
+      "genres": ["Survival Drama", "Adventure"],
+      "tone": ["harrowing", "grounded", "tense"],
+      "setting": "fictional Outback desert trek",
+      "notable_cast": ["Chloe Vance", "Noah Reid"],
+      "themes": ["endurance", "resourcefulness", "team loyalty"]
+    }
+  },
+  {
+    "pair_id": "pair-06-paris-vs-amsterdam-romcom",
+    "reference_title": {
+      "title": "Rain Over Montmartre",
+      "genres": ["Romantic Comedy"],
+      "tone": ["charming", "witty", "warm"],
+      "setting": "Paris bookshops and cafes",
+      "notable_cast": ["Amelie Laurent", "Hugo Martin"],
+      "themes": ["enemies to lovers", "creative rivalry"]
+    },
+    "recommended_title": {
+      "title": "Bookshop on Canal Street",
+      "genres": ["Romantic Comedy"],
+      "tone": ["charming", "banter-heavy", "cozy"],
+      "setting": "Amsterdam canal neighborhood",
+      "notable_cast": ["Lotte de Vries", "Daan Bakker"],
+      "themes": ["enemies to lovers", "rival shopkeepers"]
+    }
+  },
+  {
+    "pair_id": "pair-07-swiss-vs-lisbon-espionage",
+    "reference_title": {
+      "title": "Alpine Cipher",
+      "genres": ["Espionage Thriller", "Mystery"],
+      "tone": ["sleek", "paranoid", "twisty"],
+      "setting": "snowy Swiss ski resort",
+      "notable_cast": ["Lukas Weber", "Camille Laurent"],
+      "themes": ["double agents", "cold-war secrets"]
+    },
+    "recommended_title": {
+      "title": "Embassy Protocol",
+      "genres": ["Espionage Thriller", "Political Drama"],
+      "tone": ["paranoid", "cerebral", "tense"],
+      "setting": "humid diplomatic quarter in Lisbon",
+      "notable_cast": ["Ines Duarte", "Mark Holloway"],
+      "themes": ["double agents", "diplomatic betrayal"]
+    }
+  },
+  {
+    "pair_id": "pair-08-tudor-vs-venice-history",
+    "reference_title": {
+      "title": "Crown of Ashes",
+      "genres": ["Historical Drama", "Political Intrigue"],
+      "tone": ["lavish", "scheming", "intense"],
+      "setting": "16th-century Tudor court",
+      "notable_cast": ["Eleanor Shaw", "Henry Doyle"],
+      "themes": ["succession", "court rivalry", "loyalty vs power"]
+    },
+    "recommended_title": {
+      "title": "The Silk Ledger",
+      "genres": ["Historical Drama", "Political Intrigue"],
+      "tone": ["lavish", "calculating", "tense"],
+      "setting": "15th-century Venetian merchant senate",
+      "notable_cast": ["Matteo Rossi", "Chiara Bellini"],
+      "themes": ["dynastic rivalry", "political scheming", "ambition"]
+    }
+  },
+  {
+    "pair_id": "pair-09-sky-vs-harbor-animation",
+    "reference_title": {
+      "title": "Cloudsmith",
+      "genres": ["Animated Adventure", "Family"],
+      "tone": ["heartwarming", "imaginative", "hand-crafted"],
+      "setting": "wind-powered sky village",
+      "notable_cast": ["Voice: Maya Lin", "Voice: Leo Grant"],
+      "themes": ["inventiveness", "sibling bond", "environmental care"]
+    },
+    "recommended_title": {
+      "title": "Clockwork Harbor",
+      "genres": ["Animated Adventure", "Family"],
+      "tone": ["heartwarming", "imaginative", "playful"],
+      "setting": "mechanical seaside town",
+      "notable_cast": ["Voice: Aria Chen", "Voice: Sam Cole"],
+      "themes": ["inventiveness", "friendship", "curiosity"]
+    }
+  },
+  {
+    "pair_id": "pair-10-gothenburg-vs-yorkshire-noir",
+    "reference_title": {
+      "title": "Harbor Detective",
+      "genres": ["Detective Mystery", "Nordic Noir"],
+      "tone": ["bleak", "methodical", "character-focused"],
+      "setting": "winter port city in Gothenburg",
+      "notable_cast": ["Astrid Holm", "Erik Lind"],
+      "themes": ["cold cases", "quiet persistence", "flawed investigators"]
+    },
+    "recommended_title": {
+      "title": "Moorland Inquiry",
+      "genres": ["Detective Mystery", "British Crime Drama"],
+      "tone": ["bleak", "methodical", "restrained"],
+      "setting": "rainy Yorkshire market town",
+      "notable_cast": ["Siobhan Clarke", "Gareth Evans"],
+      "themes": ["cold cases", "quiet persistence", "small-town secrets"]
+    }
+  },
+  {
+    "pair_id": "pair-11-standup-vs-sitcom-hard-drop",
+    "reference_title": {
+      "title": "Subway Confessions: Live",
+      "genres": ["Stand-Up Comedy"],
+      "tone": ["dry", "observational", "self-deprecating"],
+      "setting": "comedy club stage in Brooklyn",
+      "notable_cast": ["Devon Brooks"],
+      "themes": ["city commuting", "modern dating"]
+    },
+    "recommended_title": {
+      "title": "Fourth Floor Flatmates",
+      "genres": ["Sitcom", "Comedy"],
+      "tone": ["warm", "ensemble banter", "lighthearted"],
+      "setting": "shared apartment in London",
+      "notable_cast": ["Maya Ellis", "Callum Reid", "Zara Malik"],
+      "themes": ["friendship", "early-twenties chaos", "dating"]
+    }
+  },
+  {
+    "pair_id": "pair-12-f1-vs-junior-tennis-doc",
+    "reference_title": {
+      "title": "Final Lap: Monaco",
+      "genres": ["Sports Documentary"],
+      "tone": ["adrenaline-fueled", "behind-the-scenes", "high-stakes"],
+      "setting": "Formula racing circuit",
+      "notable_cast": ["Various drivers"],
+      "themes": ["rivalry", "engineering precision", "split-second pressure"]
+    },
+    "recommended_title": {
+      "title": "Quiet Court",
+      "genres": ["Sports Documentary"],
+      "tone": ["intimate", "reflective", "character-driven"],
+      "setting": "junior tennis academies across Spain",
+      "notable_cast": ["Young athletes and coaches"],
+      "themes": ["dedication", "family sacrifice", "coming of age"]
+    }
+  },
+  {
+    "pair_id": "pair-13-slasher-vs-archive-mystery-trap",
+    "reference_title": {
+      "title": "Whispering Pines",
+      "genres": ["Supernatural Horror", "Slasher"],
+      "tone": ["gory", "jump-scare heavy", "relentless"],
+      "setting": "abandoned summer camp",
+      "notable_cast": ["Jenna Cole", "Tyler Brooks"],
+      "themes": ["curses", "teen survival"]
+    },
+    "recommended_title": {
+      "title": "The Archive Tape",
+      "genres": ["Psychological Mystery", "Investigative Drama"],
+      "tone": ["eerie", "restrained", "slow-burn"],
+      "setting": "university audio archive in Edinburgh",
+      "notable_cast": ["Fiona Grant", "Ewan Reid"],
+      "themes": ["missing persons", "memory", "sound forensics"]
+    }
+  },
+  {
+    "pair_id": "pair-14-heist-vs-procedural-trap",
+    "reference_title": {
+      "title": "Velvet Vault",
+      "genres": ["Heist", "Period Crime"],
+      "tone": ["slick", "playful", "stylish"],
+      "setting": "1960s Monte Carlo casinos",
+      "notable_cast": ["Julian Mercer", "Sofia Conti"],
+      "themes": ["con artistry", "high-society capers"]
+    },
+    "recommended_title": {
+      "title": "Wiretap Syndicate",
+      "genres": ["Crime Drama", "Legal Thriller"],
+      "tone": ["gritty", "procedural", "intense"],
+      "setting": "present-day Newark port authority",
+      "notable_cast": ["Victor Alvarez", "Grace Osei"],
+      "themes": ["corruption", "whistleblowing", "surveillance"]
+    }
+  }
+]
