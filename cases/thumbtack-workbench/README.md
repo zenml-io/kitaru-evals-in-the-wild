@@ -62,6 +62,22 @@ Running 16 synthetic pages (`openai:gpt-4.1-mini` generator + `anthropic:claude-
 
 An uncalibrated early smoke run also reproduced Thumbtack's core lesson live: the LLM judge rated a 435-character draft `9.2/10` on `prompt_adherence` claiming *"435 chars, target 280-420"* was in range, while the deterministic Python validator caught it immediately.
 
+### Inside the Kitaru UI
+
+**Experiment Run #1 (`v1` single-pass vs. `v2` critique-retry):**
+
+![Kitaru experiment run overview scrolling through all 11 strict dimensions and deterministic checks](assets/kitaru-experiment-overview.gif)
+
+![Kitaru experiment evaluation summary table showing scores, pass counts, and per-session cost](assets/kitaru-experiment-metrics.webp)
+
+**LangGraph `v2` session trace (`build_prompt` → `generate` → `deterministic_validate` → `llm_review`):**
+
+![Kitaru session trace showing LangGraph nodes, OpenAI generator, Anthropic judge, and deterministic report](assets/kitaru-session-trace.webp)
+
+**Post-QA Human Audit Investigation (`thumbtack-human-audit`):**
+
+![Kitaru investigation review screen auditing passing v2 drafts for subtle legal and hedging issues](assets/kitaru-human-audit.webp)
+
 ## What was simplified
 
 - Uses 16 synthetic pages instead of 200,000 pages on the OpenAI Batch API + BigQuery.
