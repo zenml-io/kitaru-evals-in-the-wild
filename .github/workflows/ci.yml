@@ -53,3 +53,4 @@ jobs:
           set -euo pipefail
           (cd cases/thumbtack-workbench && uv run python run.py --mode single-pass --mock --no-record && uv run python run.py --mode critique-retry --mock --no-record)
           (cd cases/netflix-judge-lifecycle && uv run python run.py rart --mock && uv run python run.py generate --mode single-shot --mock --no-record && uv run python run.py generate --mode judge-gated-revise --mock --no-record)
+          (cd cases/whoop-memory-agent && uv run python run.py --mode v1-baseline --mock --no-record && uv run python run.py --mode v2-naive-tweak --mock --no-record && uv run python run.py --mode v3-calibrated --mock --no-record)
