@@ -9,22 +9,22 @@ When writing Anthropic `2.x` judge calls, standalone PEP-723 Kitaru evaluators, 
 
 ## 1. Inspect primary visuals first
 
-Read the ZenML LLMOps Database entry and the original blog post, paper, or talk before proposing a design. Check every architecture diagram, rubric table, score threshold, and worked failure/revision example.
+Start every new case study on a fresh branch off `origin/main`. Read the ZenML LLMOps Database entry and the original blog post, paper, or talk before proposing a design. Check every architecture diagram, rubric table, score threshold, and worked failure/revision example.
 
-If images or charts cannot be fetched directly, give the user the source URL and ask them to share the key diagrams before designing the toy.
+If images or charts cannot be fetched directly, give the user the source URL and ask them to share the key diagrams before designing the toy. YouTube talks are completely valid primary sources — ask the user for screen grabs of key slides/diagrams plus the transcript, and cross-check any auto-transcript typos or misspellings against the slides.
 
-**Done when:** every phase, rubric dimension, threshold, and worked example from the primary source is accounted for (or explicitly deferred with the user).
+**Done when:** you are on a fresh branch off `origin/main` and every phase, rubric dimension, threshold, and worked example from the primary source is accounted for (or explicitly deferred with the user).
 
 ## 2. Check Kitaru fit and align on scope
 
 Before writing code, align with the user on four decisions:
 
-1. **Agent framework:** vary frameworks across cases (e.g., LangGraph, PydanticAI, OpenAI Agents SDK) so the repo exercises different Kitaru adapters.
+1. **Agent framework:** vary frameworks across cases (e.g., LangGraph, PydanticAI, OpenAI Agents SDK, Claude Agent SDK) so the repo exercises different Kitaru adapters.
 2. **Model pairing:** use cheap live models by default (`openai:gpt-4.1-mini` generator paired with `anthropic:claude-haiku-4-5` judge when the original team separates generator and judge) plus a key-free `--mock` mode.
-3. **Experiment comparison:** name the exact `v1` baseline vs. `v2` candidate change the Kitaru Experiment measures.
-4. **Kitaru capability gate:** if the source architecture depends on capabilities Kitaru does not yet natively support (such as adaptive multi-turn user simulation, repeated stochastic pass@k trials, or cross-session memory replay), stop and discuss the trade-off with the user before writing code.
+3. **Experiment comparison:** name the exact `v1` baseline vs. `v2` candidate change (or multi-version progression) the Kitaru Experiment measures.
+4. **Kitaru capability gate:** if the source architecture depends on capabilities Kitaru does not yet natively support — such as adaptive multi-turn user simulation, repeated stochastic pass@k trials, cross-session memory replay, or coding-agent harnesses without a Kitaru adapter/trace capture (e.g., Codex, OpenCode, or Pi, unlike Claude Agent SDK) — stop and discuss the trade-off with the user before writing code.
 
-**Done when:** the user has confirmed scope, framework, model pairing, and the `v1` vs. `v2` Experiment hypothesis.
+**Done when:** the user has confirmed scope, framework, model pairing, and the Experiment hypothesis.
 
 ## 3. Scaffold `cases/<slug>/`
 
