@@ -211,7 +211,8 @@ def mock_judge_draft(
         scores["legal_trust_safety_score"] = 5.5
         scores["include_exclude_score"] = min(scores["include_exclude_score"], 6.0)
         scores["brand_score"] = 7.0
-        notes["legal_trust_safety_score"] = f"Risky unverified promise detected: {hit_risky or det_report.matched_forbidden_phrases}."
+        forbidden = det_report.matched_forbidden_phrases if det_report else []
+        notes["legal_trust_safety_score"] = f"Risky unverified promise detected: {hit_risky or forbidden}."
         suggestions.append("Remove blanket guarantees, licensing assurances, or price promises; use hedged language ('may', 'can help').")
 
     theme_markers = {

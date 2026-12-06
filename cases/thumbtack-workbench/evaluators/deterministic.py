@@ -37,7 +37,8 @@ DEFAULT_FORBIDDEN_PHRASES: tuple[str, ...] = (
 def _extract_page_and_draft(session: SessionView) -> tuple[dict[str, Any], str]:
     inputs = session.session.inputs if isinstance(session.session.inputs, dict) else {}
     outputs = session.session.outputs if isinstance(session.session.outputs, dict) else {}
-    page = inputs.get("page") if isinstance(inputs.get("page"), dict) else inputs
+    raw_page = inputs.get("page")
+    page: dict[str, Any] = raw_page if isinstance(raw_page, dict) else inputs
     draft = str(outputs.get("draft", "") or "").strip()
     return page, draft
 

@@ -219,7 +219,7 @@ def build_workbench_graph(
             return END
         return "refine"
 
-    builder = StateGraph(WorkbenchState)
+    builder = StateGraph(WorkbenchState)  # ty: ignore[invalid-argument-type]
     builder.add_node("build_prompt", build_prompt)
     builder.add_node("generate", generate)
     builder.add_edge(START, "build_prompt")

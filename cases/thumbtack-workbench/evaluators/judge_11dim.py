@@ -133,7 +133,7 @@ def _call_anthropic(model: str, system: str, user: str) -> JudgeOutput:
         system=f"{system}\n\nReturn ONLY valid JSON matching this schema:\n{schema_hint}",
         messages=[{"role": "user", "content": user}],
     )
-    text = "".join(block.text for block in msg.content if getattr(block, "type", "") == "text").strip()
+    text = "".join(block.text for block in msg.content if block.type == "text").strip()
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.DOTALL).strip()
     return JudgeOutput.model_validate_json(text)
@@ -175,7 +175,8 @@ def _classify_disposition(score_map: dict[str, float], threshold: float, moderat
 def evaluate(session: SessionView, **params: Any) -> list[EvaluationResult]:
     inputs = session.session.inputs if isinstance(session.session.inputs, dict) else {}
     outputs = session.session.outputs if isinstance(session.session.outputs, dict) else {}
-    page = inputs.get("page") if isinstance(inputs.get("page"), dict) else inputs
+    raw_page = inputs.get("page")
+    page: dict[str, Any] = raw_page if isinstance(raw_page, dict) else inputs
     draft = str(outputs.get("draft", "") or "").strip()
     threshold = float(params.get("threshold", 8.0))
     moderate_threshold = float(params.get("moderate_threshold", 6.0))

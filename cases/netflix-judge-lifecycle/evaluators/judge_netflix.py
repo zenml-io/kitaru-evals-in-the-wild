@@ -129,7 +129,7 @@ def _call_structured(model_spec: str, system: str, user: str, schema: type[T]) -
                 tool_choice={"type": "tool", "name": tool_name},
             )
             for block in msg.content:
-                if getattr(block, "type", "") == "tool_use" and block.name == tool_name:
+                if block.type == "tool_use" and block.name == tool_name:
                     try:
                         return schema.model_validate(block.input)
                     except ValidationError as exc:
