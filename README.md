@@ -1,2 +1,18 @@
 # kitaru-evals-in-the-wild
-Reproductions of production evals use cases
+
+Small, runnable reproductions of production LLM evaluation setups from the [ZenML LLMOps Database](https://www.zenml.io/llmops-database), built with [Kitaru](https://github.com/zenml-io/kitaru).
+
+Each case study lives in its own self-contained folder under `cases/` with its own `pyproject.toml`, synthetic dataset, agent, Kitaru evaluators, and README comparing what the original engineering team built against what this reproduction covers.
+
+## Case studies
+
+| Case study | Original team & date | Eval pattern | Status |
+|---|---|---|---|
+| [thumbtack-workbench](cases/thumbtack-workbench/README.md) | Thumbtack Engineering (Oct 2026) | Deterministic validators + 11-dimension strict LLM judge (`>= 8.0`, 4-tier QA bands) + LangGraph critique-retry + human audit | Done |
+| [netflix-judge-lifecycle](cases/netflix-judge-lifecycle/README.md) | Netflix TechBlog (Sep 2026) | Human-grounded LLM judge lifecycle: benchmark `dev`/`val` + RART Meta-Judge & Reflector + PydanticAI judge-gated revise-or-drop + weekly HITL drift audit | Done |
+
+## Setup
+
+1. Copy `.env.example` to `.env` at the repository root and add `OPENAI_API_KEY` and/or `ANTHROPIC_API_KEY` (all case studies load credentials from the root `.env` automatically).
+2. Connect Kitaru to your workspace (`kitaru login <your-server-url>` or `kitaru login --local`).
+3. Follow the README inside any `cases/<name>/` folder.

@@ -1,0 +1,33 @@
+[project]
+name = "thumbtack-workbench"
+version = "0.1.0"
+description = "Kitaru reproduction of Thumbtack's Workbench AI content generation and multi-layer QA pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "kitaru[cli,worker]>=0.27.8",
+    "kitaru-langgraph>=0.4.0",
+    "langchain-anthropic>=0.3.0",
+    "langchain-openai>=0.3.0",
+    "langgraph>=0.4.0",
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/thumbtack_workbench"]
+
+[tool.uv.exclude-newer-package]
+kitaru = false
+kitaru-langgraph = false
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.11",
+    "ty>=1.0",
+]

@@ -1,0 +1,30 @@
+# Netflix LLM-as-a-Judge Lifecycle configuration (Sep 2026)
+
+models:
+  generator: "openai:gpt-4.1-mini"
+  judge: "anthropic:claude-haiku-4-5"
+  meta_judge: "anthropic:claude-haiku-4-5"
+  reflector: "anthropic:claude-haiku-4-5"
+
+revision:
+  max_retries: 3
+
+rart:
+  max_iterations: 2
+  # Netflix weights specificity (fail recall) highest because false passes hurt member trust.
+  weights:
+    specificity: 0.45
+    pass_recall: 0.25
+    reasoning_agreement: 0.30
+
+# Starting seed rubric (v1) — intentionally concise before RART self-reflection tuning.
+seed_rubric:
+  attribute_accuracy: >
+    Check whether the attributes mentioned in the explanation match the recommended title
+    and the reference title. Fail if the explanation makes a factually wrong claim.
+  comparison_validity: >
+    Check whether the similarity between the reference title and the recommended title
+    makes sense given their metadata. Fail if the comparison is misleading.
+  specificity_helpfulness: >
+    Check whether the explanation gives a specific, useful reason to watch the recommended
+    title rather than generic filler.

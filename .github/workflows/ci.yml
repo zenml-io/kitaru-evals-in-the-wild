@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-cases:
+    name: Lint, type-check, and validate evaluators
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Verify every case is listed in root README
+        run: |
+          for dir in cases/*/; do
+            slug="$(basename "$dir")"
+            if ! grep -q "cases/${slug}/README.md" README.md; then
+              echo "::error::Case '${slug}' is missing from root README.md"
+              exit 1
+            fi
+          done
+
+      - name: Run ruff, ty, and kitaru evaluator test for every case
+        run: |
+          set -euo pipefail
+          for dir in cases/*/; do
+            echo "=== Checking ${dir} ==="
+            (
+              cd "$dir"
+              uv sync --frozen --python 3.12
+              uv run ruff check src evaluators run.py
+              uv run ty check --python .venv src evaluators run.py
+              for script in evaluators/*.py; do
+                uv run kitaru evaluator test "$script" --entrypoint evaluate
+              done
+            )
+          done
+
+      - name: Run key-free mock smoke tests
+        run: |
+          set -euo pipefail
+          (cd cases/thumbtack-workbench && uv run python run.py --mode single-pass --mock --no-record && uv run python run.py --mode critique-retry --mock --no-record)
+          (cd cases/netflix-judge-lifecycle && uv run python run.py rart --mock && uv run python run.py generate --mode single-shot --mock --no-record && uv run python run.py generate --mode judge-gated-revise --mock --no-record)

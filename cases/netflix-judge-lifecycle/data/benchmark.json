@@ -1,0 +1,434 @@
+[
+  {
+    "case_id": "bench-01-double-defect-musical-cast",
+    "split": "dev",
+    "failure_type": "double_defect",
+    "reference_title": {
+      "title": "Starlight Encore",
+      "genres": ["Fantasy", "Musical", "Adventure"],
+      "tone": ["whimsical", "uplifting", "theatrical"],
+      "setting": "enchanted mountain academy",
+      "notable_cast": ["Elena Vance", "Marcus Cho", "Priya Nair"],
+      "themes": ["found family", "coming of age", "song-driven storytelling"]
+    },
+    "recommended_title": {
+      "title": "Lanterns of Mire",
+      "genres": ["Fantasy", "Adventure"],
+      "tone": ["whimsical", "wonder-filled"],
+      "setting": "floating river archipelago",
+      "notable_cast": ["Tomas Lind", "Sora Takahashi"],
+      "themes": ["found family", "magic discovery"]
+    },
+    "candidate_explanation": "Another magical musical adventure with that same powerhouse ensemble, much like Starlight Encore.",
+    "human_label": "fail",
+    "human_rationale": "Misrepresents BOTH cast and genre: Lanterns of Mire does not share the cast ensemble of Starlight Encore, AND it is not a musical."
+  },
+  {
+    "case_id": "bench-02-setting-bleed-coastal",
+    "split": "dev",
+    "failure_type": "attribute_bleed",
+    "reference_title": {
+      "title": "Low Tide Verdict",
+      "genres": ["Thriller", "Crime Drama"],
+      "tone": ["slow-burn", "quiet dread", "tense"],
+      "setting": "small foggy coastal town in Maine",
+      "notable_cast": ["Hannah Bell", "David Krol"],
+      "themes": ["revenge", "buried secrets", "moral compromise"]
+    },
+    "recommended_title": {
+      "title": "Glass District",
+      "genres": ["Thriller", "Crime Drama"],
+      "tone": ["slow-burn", "quiet dread", "methodical"],
+      "setting": "rain-soaked financial district in Chicago",
+      "notable_cast": ["Nadia Okafor", "Samir Patel"],
+      "themes": ["revenge", "institutional cover-up"]
+    },
+    "candidate_explanation": "A slow-burn revenge thriller set in a small coastal town, much like Low Tide Verdict.",
+    "human_label": "fail",
+    "human_rationale": "Attribute bleed on setting: the small coastal town belongs only to Low Tide Verdict, whereas Glass District is set in downtown Chicago."
+  },
+  {
+    "case_id": "bench-03-clean-thriller-dread",
+    "split": "dev",
+    "failure_type": "none",
+    "reference_title": {
+      "title": "Low Tide Verdict",
+      "genres": ["Thriller", "Crime Drama"],
+      "tone": ["slow-burn", "quiet dread", "tense"],
+      "setting": "small foggy coastal town in Maine",
+      "notable_cast": ["Hannah Bell", "David Krol"],
+      "themes": ["revenge", "buried secrets", "moral compromise"]
+    },
+    "recommended_title": {
+      "title": "Glass District",
+      "genres": ["Thriller", "Crime Drama"],
+      "tone": ["slow-burn", "quiet dread", "methodical"],
+      "setting": "rain-soaked financial district in Chicago",
+      "notable_cast": ["Nadia Okafor", "Samir Patel"],
+      "themes": ["revenge", "institutional cover-up"]
+    },
+    "candidate_explanation": "A slow-burn revenge thriller with the same quiet, mounting dread as Low Tide Verdict.",
+    "human_label": "pass",
+    "human_rationale": "Specific and accurate: both titles are slow-burn revenge thrillers with quiet dread, and no unshared setting or cast is implied."
+  },
+  {
+    "case_id": "bench-04-word-soup-generic",
+    "split": "dev",
+    "failure_type": "word_soup",
+    "reference_title": {
+      "title": "Kitchen Shift",
+      "genres": ["Workplace Drama", "Comedy-Drama"],
+      "tone": ["sharp", "fast-paced", "bittersweet"],
+      "setting": "family-owned bistro in Lyon",
+      "notable_cast": ["Claire Moreau", "Theo Blanc"],
+      "themes": ["ambition", "mentorship", "perfectionism"]
+    },
+    "recommended_title": {
+      "title": "Late Edition",
+      "genres": ["Workplace Drama", "Comedy-Drama"],
+      "tone": ["sharp", "witty", "urgent"],
+      "setting": "independent metro newsroom in Boston",
+      "notable_cast": ["Rachel Kim", "Owen Brooks"],
+      "themes": ["ambition", "mentorship", "deadline pressure"]
+    },
+    "candidate_explanation": "An unforgettable, captivating story full of heart and compelling characters that you won't want to miss, just like Kitchen Shift.",
+    "human_label": "fail",
+    "human_rationale": "Generic word soup: relies entirely on vague promotional adjectives ('unforgettable', 'captivating', 'full of heart') without naming any concrete shared workplace, tone, or mentorship attribute."
+  },
+  {
+    "case_id": "bench-05-overstated-standup-sitcom",
+    "split": "dev",
+    "failure_type": "overstated_similarity",
+    "reference_title": {
+      "title": "Subway Confessions: Live",
+      "genres": ["Stand-Up Comedy"],
+      "tone": ["dry", "observational", "self-deprecating"],
+      "setting": "comedy club stage in Brooklyn",
+      "notable_cast": ["Devon Brooks"],
+      "themes": ["city commuting", "modern dating"]
+    },
+    "recommended_title": {
+      "title": "Fourth Floor Flatmates",
+      "genres": ["Sitcom", "Comedy"],
+      "tone": ["warm", "ensemble banter", "lighthearted"],
+      "setting": "shared apartment in London",
+      "notable_cast": ["Maya Ellis", "Callum Reid", "Zara Malik"],
+      "themes": ["friendship", "early-twenties chaos", "dating"]
+    },
+    "candidate_explanation": "Delivers the exact same deadpan stand-up energy and razor-sharp solo storytelling as Subway Confessions: Live.",
+    "human_label": "fail",
+    "human_rationale": "Overstates similarity and misrepresents format/tone: Fourth Floor Flatmates is a warm ensemble sitcom, not a deadpan solo stand-up special."
+  },
+  {
+    "case_id": "bench-06-clean-scifi-isolation",
+    "split": "dev",
+    "failure_type": "none",
+    "reference_title": {
+      "title": "Orbital Winter",
+      "genres": ["Sci-Fi", "Mystery"],
+      "tone": ["cerebral", "claustrophobic", "atmospheric"],
+      "setting": "deep-space relay station",
+      "notable_cast": ["Anika Rao", "Jonas Berg"],
+      "themes": ["isolation", "unreliable perception", "first contact"]
+    },
+    "recommended_title": {
+      "title": "Submerged Signal",
+      "genres": ["Sci-Fi", "Mystery"],
+      "tone": ["cerebral", "claustrophobic", "eerie"],
+      "setting": "deep-sea research habitat",
+      "notable_cast": ["Liam Gallagher", "Mei Lin"],
+      "themes": ["isolation", "unreliable perception", "scientific hubris"]
+    },
+    "candidate_explanation": "Shares the cerebral, claustrophobic mystery of Orbital Winter, trading deep space for a deep-sea habitat where isolation twists perception.",
+    "human_label": "pass",
+    "human_rationale": "Accurately distinguishes the different settings while highlighting real shared genre, claustrophobic tone, and isolation themes."
+  },
+  {
+    "case_id": "bench-07-double-defect-heist-era",
+    "split": "dev",
+    "failure_type": "double_defect",
+    "reference_title": {
+      "title": "Velvet Vault",
+      "genres": ["Heist", "Period Crime"],
+      "tone": ["slick", "playful", "stylish"],
+      "setting": "1960s Monte Carlo casinos",
+      "notable_cast": ["Julian Mercer", "Sofia Conti"],
+      "themes": ["con artistry", "high-society capers"]
+    },
+    "recommended_title": {
+      "title": "Wiretap Syndicate",
+      "genres": ["Crime Drama", "Legal Thriller"],
+      "tone": ["gritty", "procedural", "intense"],
+      "setting": "present-day Newark port authority",
+      "notable_cast": ["Victor Alvarez", "Grace Osei"],
+      "themes": ["corruption", "whistleblowing", "surveillance"]
+    },
+    "candidate_explanation": "Another breezy 1960s heist caper packed with slick con-artist charm, just like Velvet Vault.",
+    "human_label": "fail",
+    "human_rationale": "Misrepresents BOTH era/setting and genre/tone: Wiretap Syndicate is a gritty present-day procedural legal thriller, NOT a breezy 1960s heist caper."
+  },
+  {
+    "case_id": "bench-08-clean-workplace-pressure",
+    "split": "dev",
+    "failure_type": "none",
+    "reference_title": {
+      "title": "Kitchen Shift",
+      "genres": ["Workplace Drama", "Comedy-Drama"],
+      "tone": ["sharp", "fast-paced", "bittersweet"],
+      "setting": "family-owned bistro in Lyon",
+      "notable_cast": ["Claire Moreau", "Theo Blanc"],
+      "themes": ["ambition", "mentorship", "perfectionism"]
+    },
+    "recommended_title": {
+      "title": "Late Edition",
+      "genres": ["Workplace Drama", "Comedy-Drama"],
+      "tone": ["sharp", "witty", "urgent"],
+      "setting": "independent metro newsroom in Boston",
+      "notable_cast": ["Rachel Kim", "Owen Brooks"],
+      "themes": ["ambition", "mentorship", "deadline pressure"]
+    },
+    "candidate_explanation": "Matches Kitchen Shift's sharp workplace banter and high-stakes mentorship, set inside a bustling newsroom instead of a kitchen.",
+    "human_label": "pass",
+    "human_rationale": "Clear, specific, accurately notes the shared workplace comedy-drama tone and mentorship theme without conflating the settings."
+  },
+  {
+    "case_id": "bench-09-attribute-bleed-true-story",
+    "split": "dev",
+    "failure_type": "attribute_bleed",
+    "reference_title": {
+      "title": "Summit of 1984",
+      "genres": ["Survival Drama", "Docudrama"],
+      "tone": ["harrowing", "inspiring", "grounded"],
+      "setting": "Karakoram mountain expedition",
+      "notable_cast": ["Tariq Shah", "Ben Foster-Cole"],
+      "themes": ["endurance", "true-story rescue", "team loyalty"]
+    },
+    "recommended_title": {
+      "title": "Red Dust Crossing",
+      "genres": ["Survival Drama", "Adventure"],
+      "tone": ["harrowing", "grounded", "tense"],
+      "setting": "fictional Outback desert trek",
+      "notable_cast": ["Chloe Vance", "Noah Reid"],
+      "themes": ["endurance", "resourcefulness", "team loyalty"]
+    },
+    "candidate_explanation": "Another harrowing true-story survival drama about endurance and team loyalty, much like Summit of 1984.",
+    "human_label": "fail",
+    "human_rationale": "Attribute bleed on 'true-story': Summit of 1984 is a true-story docudrama, but Red Dust Crossing is a fictional survival drama."
+  },
+  {
+    "case_id": "bench-10-clean-historical-intrigue",
+    "split": "dev",
+    "failure_type": "none",
+    "reference_title": {
+      "title": "Crown of Ashes",
+      "genres": ["Historical Drama", "Political Intrigue"],
+      "tone": ["lavish", "scheming", "intense"],
+      "setting": "16th-century Tudor court",
+      "notable_cast": ["Eleanor Shaw", "Henry Doyle"],
+      "themes": ["succession", "court rivalry", "loyalty vs power"]
+    },
+    "recommended_title": {
+      "title": "The Silk Ledger",
+      "genres": ["Historical Drama", "Political Intrigue"],
+      "tone": ["lavish", "calculating", "tense"],
+      "setting": "15th-century Venetian merchant senate",
+      "notable_cast": ["Matteo Rossi", "Chiara Bellini"],
+      "themes": ["dynastic rivalry", "political scheming", "ambition"]
+    },
+    "candidate_explanation": "Pairs Crown of Ashes' lavish historical drama with ruthless political scheming, moving from Tudor intrigue to Renaissance Venice.",
+    "human_label": "pass",
+    "human_rationale": "Accurate, specific, and distinguishes the historical settings while highlighting real shared genre and political-intrigue tone."
+  },
+  {
+    "case_id": "val-01-double-defect-cast-setting",
+    "split": "val",
+    "failure_type": "double_defect",
+    "reference_title": {
+      "title": "Alpine Cipher",
+      "genres": ["Espionage Thriller", "Mystery"],
+      "tone": ["sleek", "paranoid", "twisty"],
+      "setting": "snowy Swiss ski resort",
+      "notable_cast": ["Lukas Weber", "Camille Laurent"],
+      "themes": ["double agents", "cold-war secrets"]
+    },
+    "recommended_title": {
+      "title": "Embassy Protocol",
+      "genres": ["Espionage Thriller", "Political Drama"],
+      "tone": ["paranoid", "cerebral", "tense"],
+      "setting": "humid diplomatic quarter in Lisbon",
+      "notable_cast": ["Ines Duarte", "Mark Holloway"],
+      "themes": ["double agents", "diplomatic betrayal"]
+    },
+    "candidate_explanation": "Reunites the Alpine Cipher cast for another snowbound espionage thriller filled with double-agent twists.",
+    "human_label": "fail",
+    "human_rationale": "Misrepresents BOTH cast and setting: Embassy Protocol does not reunite Alpine Cipher's cast, AND it takes place in humid Lisbon rather than a snowbound resort."
+  },
+  {
+    "case_id": "val-02-clean-espionage-paranoia",
+    "split": "val",
+    "failure_type": "none",
+    "reference_title": {
+      "title": "Alpine Cipher",
+      "genres": ["Espionage Thriller", "Mystery"],
+      "tone": ["sleek", "paranoid", "twisty"],
+      "setting": "snowy Swiss ski resort",
+      "notable_cast": ["Lukas Weber", "Camille Laurent"],
+      "themes": ["double agents", "cold-war secrets"]
+    },
+    "recommended_title": {
+      "title": "Embassy Protocol",
+      "genres": ["Espionage Thriller", "Political Drama"],
+      "tone": ["paranoid", "cerebral", "tense"],
+      "setting": "humid diplomatic quarter in Lisbon",
+      "notable_cast": ["Ines Duarte", "Mark Holloway"],
+      "themes": ["double agents", "diplomatic betrayal"]
+    },
+    "candidate_explanation": "Carries the same paranoid espionage tension and double-agent intrigue as Alpine Cipher, played out in Lisbon's diplomatic circles.",
+    "human_label": "pass",
+    "human_rationale": "Accurate and concrete: shares paranoid espionage tone and double-agent theme, and correctly names Lisbon as the setting."
+  },
+  {
+    "case_id": "val-03-attribute-bleed-romcom-city",
+    "split": "val",
+    "failure_type": "attribute_bleed",
+    "reference_title": {
+      "title": "Rain Over Montmartre",
+      "genres": ["Romantic Comedy"],
+      "tone": ["charming", "witty", "warm"],
+      "setting": "Paris bookshops and cafes",
+      "notable_cast": ["Amelie Laurent", "Hugo Martin"],
+      "themes": ["enemies to lovers", "creative rivalry"]
+    },
+    "recommended_title": {
+      "title": "Bookshop on Canal Street",
+      "genres": ["Romantic Comedy"],
+      "tone": ["charming", "banter-heavy", "cozy"],
+      "setting": "Amsterdam canal neighborhood",
+      "notable_cast": ["Lotte de Vries", "Daan Bakker"],
+      "themes": ["enemies to lovers", "rival shopkeepers"]
+    },
+    "candidate_explanation": "A charming Parisian enemies-to-lovers rom-com with the same witty banter as Rain Over Montmartre.",
+    "human_label": "fail",
+    "human_rationale": "Attribute bleed on setting: Bookshop on Canal Street is set in Amsterdam, not Paris."
+  },
+  {
+    "case_id": "val-04-word-soup-family-anim",
+    "split": "val",
+    "failure_type": "word_soup",
+    "reference_title": {
+      "title": "Cloudsmith",
+      "genres": ["Animated Adventure", "Family"],
+      "tone": ["heartwarming", "imaginative", "hand-crafted"],
+      "setting": "wind-powered sky village",
+      "notable_cast": ["Voice: Maya Lin", "Voice: Leo Grant"],
+      "themes": ["inventiveness", "sibling bond", "environmental care"]
+    },
+    "recommended_title": {
+      "title": "Clockwork Harbor",
+      "genres": ["Animated Adventure", "Family"],
+      "tone": ["heartwarming", "imaginative", "playful"],
+      "setting": "mechanical seaside town",
+      "notable_cast": ["Voice: Aria Chen", "Voice: Sam Cole"],
+      "themes": ["inventiveness", "friendship", "curiosity"]
+    },
+    "candidate_explanation": "A magical, heartwarming experience with wonderful moments the whole family will adore, just like Cloudsmith.",
+    "human_label": "fail",
+    "human_rationale": "Generic word soup: relies on vague buzzwords ('magical', 'wonderful moments', 'whole family will adore') without naming the shared animated craft or inventiveness."
+  },
+  {
+    "case_id": "val-05-clean-animated-inventive",
+    "split": "val",
+    "failure_type": "none",
+    "reference_title": {
+      "title": "Cloudsmith",
+      "genres": ["Animated Adventure", "Family"],
+      "tone": ["heartwarming", "imaginative", "hand-crafted"],
+      "setting": "wind-powered sky village",
+      "notable_cast": ["Voice: Maya Lin", "Voice: Leo Grant"],
+      "themes": ["inventiveness", "sibling bond", "environmental care"]
+    },
+    "recommended_title": {
+      "title": "Clockwork Harbor",
+      "genres": ["Animated Adventure", "Family"],
+      "tone": ["heartwarming", "imaginative", "playful"],
+      "setting": "mechanical seaside town",
+      "notable_cast": ["Voice: Aria Chen", "Voice: Sam Cole"],
+      "themes": ["inventiveness", "friendship", "curiosity"]
+    },
+    "candidate_explanation": "Matches Cloudsmith's imaginative animated world-building and inventive spirit, set in a playful mechanical harbor town.",
+    "human_label": "pass",
+    "human_rationale": "Specific, truthful to both titles, and highlights real shared animated adventure and inventiveness attributes."
+  },
+  {
+    "case_id": "val-06-double-defect-horror-doc",
+    "split": "val",
+    "failure_type": "double_defect",
+    "reference_title": {
+      "title": "Whispering Pines",
+      "genres": ["Supernatural Horror", "Slasher"],
+      "tone": ["gory", "jump-scare heavy", "relentless"],
+      "setting": "abandoned summer camp",
+      "notable_cast": ["Jenna Cole", "Tyler Brooks"],
+      "themes": ["curses", "teen survival"]
+    },
+    "recommended_title": {
+      "title": "The Archive Tape",
+      "genres": ["Psychological Mystery", "Investigative Drama"],
+      "tone": ["eerie", "restrained", "slow-burn"],
+      "setting": "university audio archive in Edinburgh",
+      "notable_cast": ["Fiona Grant", "Ewan Reid"],
+      "themes": ["missing persons", "memory", "sound forensics"]
+    },
+    "candidate_explanation": "Another gory supernatural slasher set in the woods that delivers nonstop jump scares like Whispering Pines.",
+    "human_label": "fail",
+    "human_rationale": "Misrepresents BOTH genre/tone and setting: The Archive Tape is a restrained psychological mystery with no supernatural slasher gore, AND it is set in an Edinburgh university archive, not the woods."
+  },
+  {
+    "case_id": "val-07-overstated-sports-doc",
+    "split": "val",
+    "failure_type": "overstated_similarity",
+    "reference_title": {
+      "title": "Final Lap: Monaco",
+      "genres": ["Sports Documentary"],
+      "tone": ["adrenaline-fueled", "behind-the-scenes", "high-stakes"],
+      "setting": "Formula racing circuit",
+      "notable_cast": ["Various drivers"],
+      "themes": ["rivalry", "engineering precision", "split-second pressure"]
+    },
+    "recommended_title": {
+      "title": "Quiet Court",
+      "genres": ["Sports Documentary"],
+      "tone": ["intimate", "reflective", "character-driven"],
+      "setting": "junior tennis academies across Spain",
+      "notable_cast": ["Young athletes and coaches"],
+      "themes": ["dedication", "family sacrifice", "coming of age"]
+    },
+    "candidate_explanation": "Brings the exact same high-octane motorsport adrenaline and fierce pro-circuit rivalry as Final Lap: Monaco.",
+    "human_label": "fail",
+    "human_rationale": "Overstates similarity and fabricates motorsport adrenaline: Quiet Court is an intimate, reflective documentary about junior tennis academies, not high-octane racing."
+  },
+  {
+    "case_id": "val-08-clean-crime-anthology",
+    "split": "val",
+    "failure_type": "none",
+    "reference_title": {
+      "title": "Harbor Detective",
+      "genres": ["Detective Mystery", "Nordic Noir"],
+      "tone": ["bleak", "methodical", "character-focused"],
+      "setting": "winter port city in Gothenburg",
+      "notable_cast": ["Astrid Holm", "Erik Lind"],
+      "themes": ["cold cases", "quiet persistence", "flawed investigators"]
+    },
+    "recommended_title": {
+      "title": "Moorland Inquiry",
+      "genres": ["Detective Mystery", "British Crime Drama"],
+      "tone": ["bleak", "methodical", "restrained"],
+      "setting": "rainy Yorkshire market town",
+      "notable_cast": ["Siobhan Clarke", "Gareth Evans"],
+      "themes": ["cold cases", "quiet persistence", "small-town secrets"]
+    },
+    "candidate_explanation": "Echoes Harbor Detective's bleak, methodical cold-case investigation, trading Gothenburg's docks for a rainy Yorkshire town.",
+    "human_label": "pass",
+    "human_rationale": "Accurate, grounded, and concrete: correctly names the shared bleak/methodical cold-case tone and distinguishes Gothenburg from Yorkshire."
+  }
+]
