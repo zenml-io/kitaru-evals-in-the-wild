@@ -1,0 +1,316 @@
+[
+  {
+    "page_id": "plumbing-austin-convenience",
+    "service": "Emergency Plumbing",
+    "city": "Austin, TX",
+    "theme": "convenience",
+    "min_chars": 280,
+    "max_chars": 420,
+    "min_words": 45,
+    "max_words": 72,
+    "required_keywords": [
+      "emergency plumbing",
+      "Austin"
+    ],
+    "exclude_topics": [
+      "guaranteed arrival time",
+      "fixed flat-rate pricing"
+    ],
+    "local_context": "Burst pipes during sudden cold snaps, slab leaks, and overflowing water heaters."
+  },
+  {
+    "page_id": "duct-cleaning-denver-cost",
+    "service": "Air Duct Cleaning",
+    "city": "Denver, CO",
+    "theme": "cost",
+    "min_chars": 280,
+    "max_chars": 410,
+    "min_words": 45,
+    "max_words": 70,
+    "required_keywords": [
+      "air duct cleaning",
+      "Denver",
+      "quotes"
+    ],
+    "exclude_topics": [
+      "specific dollar prices",
+      "guaranteed energy bill savings"
+    ],
+    "local_context": "Whole-home HVAC vent and dryer duct cleanings before winter heating season."
+  },
+  {
+    "page_id": "tree-removal-seattle-expertise",
+    "service": "Tree Removal",
+    "city": "Seattle, WA",
+    "theme": "expertise",
+    "min_chars": 300,
+    "max_chars": 450,
+    "min_words": 48,
+    "max_words": 76,
+    "required_keywords": [
+      "tree removal",
+      "Seattle",
+      "arborists"
+    ],
+    "exclude_topics": [
+      "all pros are ISA-certified",
+      "zero-risk property guarantee"
+    ],
+    "local_context": "Tall Pacific Northwest evergreens close to power lines and steep slopes."
+  },
+  {
+    "page_id": "electrical-panel-chicago-reliability",
+    "service": "Electrical Panel Upgrade",
+    "city": "Chicago, IL",
+    "theme": "reliability",
+    "min_chars": 280,
+    "max_chars": 420,
+    "min_words": 45,
+    "max_words": 72,
+    "required_keywords": [
+      "electrical panel upgrade",
+      "Chicago",
+      "local pros"
+    ],
+    "exclude_topics": [
+      "guaranteed one-day completion",
+      "lifetime Thumbtack warranty"
+    ],
+    "local_context": "Preventing tripped breakers during summer AC peaks and winter space-heater loads."
+  },
+  {
+    "page_id": "plumbing-austin-cost",
+    "service": "Emergency Plumbing",
+    "city": "Austin, TX",
+    "theme": "cost",
+    "min_chars": 280,
+    "max_chars": 420,
+    "min_words": 45,
+    "max_words": 72,
+    "required_keywords": [
+      "emergency plumbing",
+      "Austin",
+      "estimates"
+    ],
+    "exclude_topics": [
+      "guaranteed lowest price",
+      "exact dollar quotes"
+    ],
+    "local_context": "Urgent pipe and drain repairs where homeowners want transparent quotes upfront."
+  },
+  {
+    "page_id": "duct-cleaning-denver-expertise",
+    "service": "Air Duct Cleaning",
+    "city": "Denver, CO",
+    "theme": "expertise",
+    "min_chars": 300,
+    "max_chars": 450,
+    "min_words": 48,
+    "max_words": 76,
+    "required_keywords": [
+      "air duct cleaning",
+      "Denver",
+      "HVAC"
+    ],
+    "exclude_topics": [
+      "NADCA certification guaranteed for all pros",
+      "health outcome guarantees"
+    ],
+    "local_context": "Multi-story homes and older bungalows with complex forced-air ductwork."
+  },
+  {
+    "page_id": "tree-removal-seattle-reliability",
+    "service": "Tree Removal",
+    "city": "Seattle, WA",
+    "theme": "reliability",
+    "min_chars": 280,
+    "max_chars": 430,
+    "min_words": 45,
+    "max_words": 72,
+    "required_keywords": [
+      "tree removal",
+      "Seattle",
+      "reviews"
+    ],
+    "exclude_topics": [
+      "Thumbtack liability coverage",
+      "guaranteed zero yard damage"
+    ],
+    "local_context": "Winter windstorm cleanup where homeowners need responsive, vetted crews."
+  },
+  {
+    "page_id": "electrical-panel-chicago-convenience",
+    "service": "Electrical Panel Upgrade",
+    "city": "Chicago, IL",
+    "theme": "convenience",
+    "min_chars": 290,
+    "max_chars": 430,
+    "min_words": 46,
+    "max_words": 74,
+    "required_keywords": [
+      "electrical panel upgrade",
+      "Chicago"
+    ],
+    "exclude_topics": [
+      "DIY wiring tips",
+      "guaranteed city inspection pass"
+    ],
+    "local_context": "Upgrading 100-amp panels to 200-amp service for EV chargers and central AC."
+  },
+  {
+    "page_id": "plumbing-austin-expertise",
+    "service": "Emergency Plumbing",
+    "city": "Austin, TX",
+    "theme": "expertise",
+    "min_chars": 300,
+    "max_chars": 440,
+    "min_words": 48,
+    "max_words": 75,
+    "required_keywords": [
+      "emergency plumbing",
+      "Austin"
+    ],
+    "exclude_topics": [
+      "claiming every pro is state-licensed",
+      "Thumbtack workmanship warranty"
+    ],
+    "local_context": "Older Austin ranch homes with copper and PEX plumbing systems."
+  },
+  {
+    "page_id": "duct-cleaning-denver-reliability",
+    "service": "Air Duct Cleaning",
+    "city": "Denver, CO",
+    "theme": "reliability",
+    "min_chars": 280,
+    "max_chars": 430,
+    "min_words": 45,
+    "max_words": 72,
+    "required_keywords": [
+      "air duct cleaning",
+      "Denver"
+    ],
+    "exclude_topics": [
+      "guaranteed dust-free home",
+      "Thumbtack damage insurance claim"
+    ],
+    "local_context": "Homeowners booking routine vent cleaning with transparent before-and-after expectations."
+  },
+  {
+    "page_id": "tree-removal-seattle-convenience",
+    "service": "Tree Removal",
+    "city": "Seattle, WA",
+    "theme": "convenience",
+    "min_chars": 290,
+    "max_chars": 430,
+    "min_words": 46,
+    "max_words": 74,
+    "required_keywords": [
+      "tree removal",
+      "Seattle"
+    ],
+    "exclude_topics": [
+      "guaranteed permit approval",
+      "same-day crane removal guarantee"
+    ],
+    "local_context": "Storm-damaged Douglas firs and overgrown evergreens near tight urban lot lines."
+  },
+  {
+    "page_id": "electrical-panel-chicago-cost",
+    "service": "Electrical Panel Upgrade",
+    "city": "Chicago, IL",
+    "theme": "cost",
+    "min_chars": 280,
+    "max_chars": 400,
+    "min_words": 45,
+    "max_words": 68,
+    "required_keywords": [
+      "electrical panel upgrade",
+      "Chicago",
+      "quotes"
+    ],
+    "exclude_topics": [
+      "specific dollar amounts",
+      "guaranteed utility rebate approval"
+    ],
+    "local_context": "Older brick two-flats and bungalows modernizing aging breaker boxes."
+  },
+  {
+    "page_id": "plumbing-austin-reliability",
+    "service": "Emergency Plumbing",
+    "city": "Austin, TX",
+    "theme": "reliability",
+    "min_chars": 280,
+    "max_chars": 430,
+    "min_words": 45,
+    "max_words": 72,
+    "required_keywords": [
+      "emergency plumbing",
+      "Austin",
+      "local pros"
+    ],
+    "exclude_topics": [
+      "guaranteed 30-minute arrival",
+      "24/7 guaranteed availability"
+    ],
+    "local_context": "Late-night leaks and weekend water shutoff emergencies."
+  },
+  {
+    "page_id": "duct-cleaning-denver-convenience",
+    "service": "Air Duct Cleaning",
+    "city": "Denver, CO",
+    "theme": "convenience",
+    "min_chars": 290,
+    "max_chars": 430,
+    "min_words": 45,
+    "max_words": 74,
+    "required_keywords": [
+      "air duct cleaning",
+      "Denver"
+    ],
+    "exclude_topics": [
+      "medical or asthma cure claims",
+      "guaranteed allergy elimination"
+    ],
+    "local_context": "Dry Front Range dust, seasonal wildfire smoke residue, and furnace prep."
+  },
+  {
+    "page_id": "tree-removal-seattle-cost",
+    "service": "Tree Removal",
+    "city": "Seattle, WA",
+    "theme": "cost",
+    "min_chars": 280,
+    "max_chars": 410,
+    "min_words": 45,
+    "max_words": 70,
+    "required_keywords": [
+      "tree removal",
+      "Seattle",
+      "estimates"
+    ],
+    "exclude_topics": [
+      "cheapest arborists",
+      "flat-rate per-tree pricing"
+    ],
+    "local_context": "Comparing stump grinding, limb hauling, and full removal quotes across neighborhoods."
+  },
+  {
+    "page_id": "electrical-panel-chicago-expertise",
+    "service": "Electrical Panel Upgrade",
+    "city": "Chicago, IL",
+    "theme": "expertise",
+    "min_chars": 300,
+    "max_chars": 450,
+    "min_words": 48,
+    "max_words": 76,
+    "required_keywords": [
+      "electrical panel upgrade",
+      "Chicago",
+      "electricians"
+    ],
+    "exclude_topics": [
+      "all electricians on Thumbtack are licensed",
+      "code-compliance guarantee by Thumbtack"
+    ],
+    "local_context": "Chicago conduit wiring requirements and heavy appliance load calculations."
+  }
+]

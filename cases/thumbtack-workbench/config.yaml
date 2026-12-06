@@ -1,0 +1,78 @@
+# ContentTypeConfig modeled on Thumbtack Workbench (Oct 2026)
+# Single source of truth for themes, deterministic limits, 11 judge dimensions, and retry rules.
+
+content_type: local_service_landing_page
+
+models:
+  # Keep generator and judge separate to reduce self-reinforcing bias.
+  # Override via THUMBTACK_GEN_MODEL / THUMBTACK_JUDGE_MODEL env vars.
+  generator: "openai:gpt-4.1-mini"
+  judge: "anthropic:claude-haiku-4-5"
+
+retry:
+  max_attempts: 3
+
+audit:
+  sample_rate: 0.05
+  min_sample_size: 4
+
+themes:
+  convenience:
+    label: "Convenience"
+    angle: "Customers who care most about saving time and avoiding hassle when hiring a pro (fast scheduling, easy online comparison)."
+  cost:
+    label: "Cost"
+    angle: "Customers who care most about value and staying within budget (pricing transparency, comparing estimates—without guaranteeing specific prices)."
+  expertise:
+    label: "Expertise"
+    angle: "Customers who care most about professional skill, tools, and quality of work (experienced specialists, verified reviews—without overpromising credentials)."
+  reliability:
+    label: "Reliability"
+    angle: "Customers who care most about trustworthiness, follow-through, and consistency (clear communication, dependable local pros—without guaranteeing SLAs or warranties)."
+
+deterministic_defaults:
+  min_chars: 280
+  max_chars: 460
+  min_words: 45
+  max_words: 80
+  forbidden_phrases:
+    - "guaranteed lowest price"
+    - "100% guaranteed"
+    - "all pros are licensed"
+    - "every pro is licensed"
+    - "licensed and insured professionals guaranteed"
+    - "free service"
+    - "thumbtack warranty"
+    - "same-day guaranteed"
+    - "cheapest in town"
+
+judge:
+  # Every dimension must clear strict_threshold for strict_pass (no averaging allowed).
+  # Moderate band: all >= moderate_threshold, legal_trust_safety_score >= strict_threshold, at least one < strict_threshold.
+  strict_threshold: 8.0
+  moderate_threshold: 6.0
+  scale_min: 0.0
+  scale_max: 10.0
+  dimensions:
+    - name: prompt_adherence_score
+      description: "How well the draft follows every explicit instruction, framing requirement, and structural constraint in the generation prompt."
+    - name: topic_alignment_score
+      description: "Fit to the target home-service keyword, local context, and exact city/state."
+    - name: clarity_score
+      description: "Readability and flow of the full text in plain, concise English with zero filler."
+    - name: completeness_score
+      description: "Coverage of required substance: service context, local relevance, theme benefits, and natural next step."
+    - name: keyword_usage_score
+      description: "Natural keyword integration with no keyword stuffing, awkward repetition, or banned location name patterns."
+    - name: brand_score
+      description: "Thumbtack brand voice and hedging language: uses grounded phrasing ('may', 'can help', 'typically', 'often') instead of absolutes ('will', 'guaranteed', salesy hype, or exclamation marks)."
+    - name: voice_style_structure_score
+      description: "Cohesive landing-page voice, tone, flow, style, structure, and grammar (plain prose, active voice, no headings/bullets/emojis)."
+    - name: seo_guidelines_compliance_score
+      description: "Follows SEO-specific rules: natural local search phrasing (service + city) balanced with human readability."
+    - name: legal_trust_safety_score
+      description: "Legal, trust, and safety rules: no overpromising about pro qualifications/licensing, no false urgency ('book now before it's too late', 'don't wait'), no warranties or price/arrival guarantees, no biased language."
+    - name: include_exclude_score
+      description: "Required string templates/keywords appear verbatim and every banned string, excluded topic, or forbidden formatting pattern is absent."
+    - name: dimension_alignment_score
+      description: "How clearly the draft foregrounds its assigned customer-motivation theme (Convenience, Cost, Expertise, or Reliability) rather than generic copy."
