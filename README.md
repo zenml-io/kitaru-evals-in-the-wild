@@ -14,6 +14,21 @@ Each case study lives in its own self-contained folder under `cases/` with its o
 
 ## Setup
 
+### Run with your coding agent (recommended)
+
+Paste this prompt into your coding agent (Claude Code, Codex, Gemini CLI, Cursor, OpenCode, Pi, etc.) and replace `<case-slug>` with a case from the table above (for example `thumbtack-workbench`):
+
+```text
+Reproduce the `thumbtack-workbench` case study in Kitaru so I can inspect the traces, experiment comparison, and human audit UI.
+
+Fetch and follow this guide end-to-end:
+https://raw.githubusercontent.com/zenml-io/kitaru-evals-in-the-wild/main/RUN_WITH_KITARU.md
+```
+
+The agent will install `kitaru`, connect to an existing workspace or set up a free Kitaru workspace for you, clone this repo, and follow the case's `RUN.md`.
+
+### Manual setup
+
 1. Copy `.env.example` to `.env` at the repository root and add `OPENAI_API_KEY` and/or `ANTHROPIC_API_KEY` (all case studies load credentials from the root `.env` automatically).
-2. Connect Kitaru to your workspace (`kitaru login <your-server-url>` or `kitaru login --local`).
-3. Follow the README inside any `cases/<name>/` folder.
+2. Connect Kitaru to your workspace (`kitaru login --output text` or `kitaru login --local`).
+3. Follow `RUN.md` (or `README.md`) inside any `cases/<name>/` folder.

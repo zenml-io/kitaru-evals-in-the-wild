@@ -11,13 +11,12 @@ Grades each localized landing-page description independently across Thumbtack's 
 
 from __future__ import annotations
 
-import json
 import os
 import re
 from typing import Any
 
 from kitaru.task.evaluator import EvaluationResult, SessionView
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 DESCRIPTION = (
     "Thumbtack Workbench 11-dimension strict LLM judge using Thumbtack's exact 11 score keys "
@@ -126,17 +125,30 @@ def _call_anthropic(model: str, system: str, user: str) -> JudgeOutput:
     from anthropic import Anthropic
 
     client = Anthropic()
-    schema_hint = json.dumps(JudgeOutput.model_json_schema(), indent=2)
-    msg = client.messages.create(
-        model=model,
-        max_tokens=3000,
-        system=f"{system}\n\nReturn ONLY valid JSON matching this schema:\n{schema_hint}",
-        messages=[{"role": "user", "content": user}],
-    )
-    text = "".join(block.text for block in msg.content if block.type == "text").strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.DOTALL).strip()
-    return JudgeOutput.model_validate_json(text)
+    tool_name = "submit_judge_output"
+    last_err: Exception | None = None
+    for _ in range(2):
+        msg = client.messages.create(
+            model=model,
+            max_tokens=4096,
+            system=system,
+            messages=[{"role": "user", "content": user}],
+            tools=[
+                {
+                    "name": tool_name,
+                    "description": "Submit the structured 11-dimension Thumbtack QA judge verdict.",
+                    "input_schema": JudgeOutput.model_json_schema(),
+                }
+            ],
+            tool_choice={"type": "tool", "name": tool_name},
+        )
+        for block in msg.content:
+            if block.type == "tool_use" and block.name == tool_name:
+                try:
+                    return JudgeOutput.model_validate(block.input)
+                except ValidationError as exc:
+                    last_err = exc
+    raise RuntimeError(f"Anthropic structured judge failed validation: {last_err}")
 
 
 def _mock_judge(page: dict[str, Any], draft: str) -> JudgeOutput:
