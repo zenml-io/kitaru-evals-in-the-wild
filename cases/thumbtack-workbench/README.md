@@ -86,6 +86,21 @@ An uncalibrated early smoke run also reproduced Thumbtack's core lesson live: th
 
 ## Quickstart
 
+### Run with your coding agent
+
+Paste this into any coding agent to set up Kitaru (existing account or hands-free signup) and reproduce the full `v1` → `v2` experiment and human audit:
+
+```text
+Reproduce the `thumbtack-workbench` case study in Kitaru so I can inspect the traces, experiment comparison, and human audit UI.
+
+Fetch and follow this guide end-to-end:
+https://raw.githubusercontent.com/zenml-io/kitaru-evals-in-the-wild/main/RUN_WITH_KITARU.md
+```
+
+For the full manual CLI sequence (registering `v1`/`v2`, evaluators, local worker, cohort, experiment, and investigation), see [`RUN.md`](RUN.md).
+
+### Quick local commands
+
 ```bash
 cd cases/thumbtack-workbench
 uv sync
@@ -95,5 +110,5 @@ uv run python run.py --mode single-pass --mock --no-record
 uv run python run.py --mode critique-retry --mock --no-record
 
 # Live run (requires OPENAI_API_KEY and/or ANTHROPIC_API_KEY in repo-root .env)
-uv run python run.py --mode single-pass --agent-version-id <V1_VERSION_ID>
+uv run python run.py --mode single-pass --limit 4 --agent-version-id <V1_VERSION_ID>
 ```

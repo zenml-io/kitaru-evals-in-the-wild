@@ -36,6 +36,7 @@ Create a self-contained project under `cases/<slug>/` with its own `pyproject.to
 - `src/<package>/` — agent instrumented with a Kitaru adapter, worktree-aware `.env` loading (repo root, falling back to main checkout via `.git` `commondir`), and shared logic.
 - `evaluators/` — standalone PEP-723 Python scripts (`# /// script ... # ///`) with zero local package imports so Kitaru workers can run them in isolated `uv` environments.
 - `run.py` — batch CLI running live models by default and `--mock --no-record` without API keys.
+- `RUN.md` — concise case-specific Kitaru CLI runbook (registering versions, evaluators, local worker, cohort, experiment, and investigation) paired with the shared repo-root `RUN_WITH_KITARU.md`.
 - `README.md` — original setup (source + LLMOps DB links + Mermaid architecture diagram), what is covered vs. simplified, observed Kitaru results, and quickstart commands.
 
 **Done when:** `uv sync` succeeds inside `cases/<slug>/` and every file matches the layout above.
