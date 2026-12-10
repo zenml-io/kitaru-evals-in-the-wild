@@ -81,6 +81,24 @@ What inspecting the live Kitaru traces surfaced beyond the headline numbers:
 2. **Fixing the harness made the agent both cheaper (`-13.3%`) and faster (`-16.8%`):** Even though `v2-clean-harness` resolved 8/16 tickets with real Entra, inventory, NDA, and Google Group tool calls (plus 4 clean follow-ups/hands-off replies and 4 justified escalations), removing `v1`'s mandatory `check_lifecycle_callback` and failed-lookup-then-escalate extra turns cut average cost from `$0.00101` to `$0.00087` and latency from `5.51s` to `4.59s`.
 3. **Reading traces exposed 2 real judge-vs-deterministic disagreements on `v1`:** Even with a 10/10 calibrated judge, Haiku marked `v1` on `it-05` (`ml-infra-prod-readonly`) as `Justified` because the trace did not show that `notifications_search_entra_groups` existed in the workspace, and on `it-15` (stolen laptop misrouted to `it-helpdesk-l2`) correctly flagged `escalation_routing=Incorrect` while tripping verdict coercion into `Not Applicable`. Both findings are captured in the attached Kitaru **Experiment Insight Report** (`kitaru-insights-openai-it-harness-fix`) and queued alongside contrasting `v2` fixes in HITL Investigation `openai-it-trace-review`.
 
+### Inside the Kitaru UI
+
+**Frozen `v1-legacy-harness` Cohort (`openai-it-16-tickets`) showing premature escalations, failed tool lookups, wrong routing, and the `it-12` canned check-in timer bug:**
+
+![Kitaru cohort table for v1-legacy-harness showing failing did_escalate, escalation_policy_aligned, right_tool_used, routing_team_correct, and no_canned_checkin_bug across the 16 synthetic IT tickets](assets/kitaru-cohort-v1-baseline.webp)
+
+**Experiment Run #1 (`openai-it-v1-vs-v2`) showing `16 of 16 passed` across every deterministic and calibrated LLM-judge metric, alongside lower cost (`$0.000873`) and latency (`4.59s`):**
+
+![Kitaru experiment Run #1 overview for openai-it-v1-vs-v2 showing 16 of 16 passed across escalation_policy_aligned, no_premature_escalation, right_tool_used, routing_correct, frustration_handled_well, and no_canned_checkin_bug](assets/kitaru-experiment-v1-vs-v2.webp)
+
+**Experiment Insight Report (`Clean harness cuts premature escalations 68.8% to 0%`) attached to Run #1, ranking all four findings with an Investigation handoff:**
+
+![Kitaru Experiment Insight Report overview showing 32 sessions analyzed, four ranked findings in the sidebar, Investigation next-step handoff, and Finding 1 narrative](assets/kitaru-insight-report-overview.webp)
+
+**Scrolling walkthrough of the full Experiment Insight Report (dumbbell `v1` → `v2` comparison chart, paired `it-04` and `it-12` trace comparisons, evidence tables, judge-vs-deterministic disagreement breakdown, and `v2` outcome split):**
+
+![Animated walkthrough scrolling through the Kitaru Experiment Insight Report with dumbbell metrics chart, paired v1 vs v2 session comparisons, clickable evidence tables, and judge disagreement analysis](assets/kitaru-insight-report-walkthrough.gif)
+
 ## Quickstart
 
 ```bash
