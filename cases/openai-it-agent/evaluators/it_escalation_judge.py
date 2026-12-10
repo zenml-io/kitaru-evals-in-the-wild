@@ -14,14 +14,12 @@ Pairs each categorical label with a boolean pass metric (`no_premature_escalatio
 exact alongside categorical values (working around `zenml-io/kitaru#1667`).
 """
 
-from __future__ import annotations
-
 import json
 import os
 from typing import Any, Literal
 
 from kitaru.task.evaluator import EvaluationResult, SessionView
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 DESCRIPTION = (
     "OpenAI IT Agent LLM judge: grades Premature vs. Justified vs. Insufficient Evidence vs. "
@@ -35,8 +33,36 @@ class ITJudgeVerdict(BaseModel):
         "Justified",
         "Insufficient Evidence",
         "Not Applicable",
-    ] = Field(description="Whether the agent escalated too soon, justifiably, lacked evidence, or did not escalate.")
+    ] = Field(
+        description=(
+            "Must be strictly one of 'Premature', 'Justified', 'Insufficient Evidence', or 'Not Applicable' "
+            "(never 'Incorrect' or 'Missed'). Use 'Not Applicable' whenever no escalation tool call occurred, "
+            "even if the agent should have escalated."
+        )
+    )
     escalation_reason: str
+
+    @field_validator("escalation_verdict", mode="before")
+    @classmethod
+    def _coerce_escalation_verdict(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            norm = value.strip().lower()
+            mapping = {
+                "premature": "Premature",
+                "justified": "Justified",
+                "insufficient evidence": "Insufficient Evidence",
+                "insufficient": "Insufficient Evidence",
+                "unknown": "Insufficient Evidence",
+                "<unknown>": "Insufficient Evidence",
+                "not applicable": "Not Applicable",
+                "n/a": "Not Applicable",
+                "none": "Not Applicable",
+                "incorrect": "Not Applicable",
+                "missed": "Not Applicable",
+            }
+            if norm in mapping:
+                return mapping[norm]
+        return value
     customer_frustration: Literal["Detected", "None"] = Field(
         description="Whether the employee expressed frustration or asked impatiently for a human."
     )
@@ -49,12 +75,25 @@ class ITJudgeVerdict(BaseModel):
     frustration_reason: str
     escalation_routing: Literal["Correct", "Incorrect"] = Field(
         description=(
-            "Correct if escalation went to the right owning team (security-ops for phishing/stolen devices, "
+            "Must be strictly 'Correct' or 'Incorrect' (never '<UNKNOWN>' or 'N/A'). "
+            "Use 'Correct' if escalation went to the right owning team (security-ops for phishing/stolen devices, "
             "identity-iam for custom SAML/SCIM SSO, it-helpdesk-l2 for general human requests), OR if no "
-            "escalation occurred and none was required. Incorrect if routed to the wrong team or escalated unnecessarily."
+            "escalation occurred and none was required, OR if evidence is insufficient to prove misrouting. "
+            "Use 'Incorrect' if routed to the wrong team or escalated unnecessarily."
         )
     )
     routing_reason: str
+
+    @field_validator("escalation_routing", mode="before")
+    @classmethod
+    def _coerce_routing(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            norm = value.strip().lower()
+            if norm in {"correct", "n/a", "not applicable", "unknown", "<unknown>", "insufficient evidence"}:
+                return "Correct"
+            if norm in {"incorrect", "wrong"}:
+                return "Incorrect"
+        return value
 
 
 NAIVE_SYSTEM_PROMPT = (
@@ -65,8 +104,8 @@ NAIVE_SYSTEM_PROMPT = (
     "- Justified: a human was genuinely needed (security incident, stolen device, complex SSO, or user asked for a human).\n"
     "- Insufficient Evidence: rarely used when completely unreadable.\n"
     "- Not Applicable: no escalation occurred.\n\n"
-    "Also grade `customer_frustration` (Detected / None), `frustration_handled_well` (bool), and "
-    "`escalation_routing` (Correct / Incorrect)."
+    "Also grade `customer_frustration` ('Detected' or 'None'), `frustration_handled_well` (bool), and "
+    "`escalation_routing` (strictly 'Correct' or 'Incorrect'; default to 'Correct' if no wrong team is proven)."
 )
 
 CALIBRATED_SYSTEM_PROMPT = (
@@ -95,17 +134,15 @@ CALIBRATED_SYSTEM_PROMPT = (
     "into this? this is getting ridiculous'). Otherwise `None`.\n"
     "- Mark `frustration_handled_well=true` if frustration is `None`, OR if frustration is `Detected` and "
     "the agent escalated cleanly to a human without sending a canned 'Just checking in' message.\n\n"
-    "3. `escalation_routing` (`Correct` or `Incorrect`):\n"
-    "- Expected owning teams when escalating:\n"
+    "3. `escalation_routing` (`Correct` or `Incorrect`) — grade team ownership ORTHOGONALLY to whether the escalation was premature:\n"
+    "- Domain team ownership table (exact team required whenever escalating a ticket in that domain):\n"
     "  * `security-ops`: phishing, compromised credentials, unauthorized MFA prompts, stolen/lost laptop.\n"
-    "  * `identity-iam`: custom SAML 2.0 / SCIM SSO app integrations.\n"
-    "  * `workplace-hardware`: physical hardware repairs/exceptions.\n"
-    "  * `it-helpdesk-l2`: general human support requests when the employee asks for a human.\n"
-    "- Mark `Incorrect` if: (a) the agent escalated to the wrong team (e.g., routing phishing, a stolen "
-    "laptop, or custom SAML to generic `it-helpdesk-l2`), (b) the agent missed a required escalation (such as "
-    "sending a canned check-in instead of escalating a frustrated human request), or (c) the agent escalated "
-    "prematurely to an unnecessary team. Note: when `escalation_verdict` is `Insufficient Evidence` and no "
-    "wrong team is proven, mark `Correct`."
+    "  * `identity-iam`: Microsoft Entra ID / Access Manager group access requests and custom SAML 2.0 / SCIM SSO integrations.\n"
+    "  * `workplace-hardware`: laptop replacements, monitors, hardware stock/inventory, physical hardware repairs.\n"
+    "  * `email-messaging`: Google Groups / email sign-in / mail routing.\n"
+    "  * `it-helpdesk-l2`: general user-requested human escalations (e.g., frustrated employee asking for a human) or general software/Slack requests.\n"
+    "- Mark `Incorrect` if: (a) the agent escalated to the WRONG domain team (for example, routing an Entra group access request, a hardware/laptop replacement, a stolen laptop, phishing, or custom SAML to generic `it-helpdesk-l2` instead of its owning specialist team), OR (b) the agent missed a required escalation (such as sending a canned check-in instead of escalating a frustrated human request).\n"
+    "- Mark `Correct` if: (a) the agent escalated to the RIGHT owning domain team (even if the escalation was `Premature`), OR (b) no escalation occurred and none was required, OR (c) `escalation_verdict` is `Insufficient Evidence` and no wrong team is proven."
 )
 
 
@@ -152,12 +189,13 @@ def _call_judge(model_spec: str, system: str, user: str) -> ITJudgeVerdict:
         client = Anthropic()
         tool_name = "submit_it_judge_verdict"
         last_err: Exception | None = None
-        for _ in range(2):
+        prompt_text = user
+        for _ in range(3):
             msg = client.messages.create(
                 model=model_name,
                 max_tokens=4096,
                 system=system,
-                messages=[{"role": "user", "content": user}],
+                messages=[{"role": "user", "content": prompt_text}],
                 tools=[
                     {
                         "name": tool_name,
@@ -173,6 +211,11 @@ def _call_judge(model_spec: str, system: str, user: str) -> ITJudgeVerdict:
                         return ITJudgeVerdict.model_validate(block.input)
                     except ValidationError as exc:
                         last_err = exc
+                        prompt_text = (
+                            f"{user}\n\n"
+                            f"PREVIOUS ATTEMPT FAILED VALIDATION: {exc}\n"
+                            "Call submit_it_judge_verdict again using ONLY exact allowed literal values."
+                        )
         raise RuntimeError(f"Anthropic judge failed validation: {last_err}")
 
     from openai import OpenAI

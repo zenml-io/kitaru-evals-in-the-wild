@@ -3,6 +3,7 @@
 Reproduces the evaluation workflow and harness fixes shared by OpenAI's internal IT Agent team:
 
 - **Original source:** [How OpenAI does evals for its internal IT Agent](https://x.com/sahkho/status/2131060501841113418) — thread by sahil (`@sahkho`, Dec 10, 2026)
+- **LLMOps Database entry:** [Evaluating an Internal IT Support Agent](https://www.zenml.io/llmops-database/evaluating-an-internal-it-support-agent)
 
 ## What OpenAI built
 
@@ -48,17 +49,37 @@ flowchart LR
 
 ## Observed Kitaru results
 
-> **Pending live Kitaru cloud run.** Local scaffolding, static checks (`ruff`, `ty`), Kitaru evaluator validation, and `--mock` dry runs are verified below. Live `v1` vs. `v2` Experiment numbers and Kitaru UI screenshots will be added once run against the target Kitaru workspace (see [`RUN.md`](RUN.md)).
+All runs below executed live against a hosted Kitaru `0.30.0` workspace with a local worker (`KITARU_CONFIG_DIR=~/.config/kitaru-evals kitaru worker start --concurrency 4`), using `gpt-4.1-mini` via `kitaru-openai-agents` for the IT Agent and `anthropic:claude-haiku-4-5` for the cross-provider LLM judge. Experiment `openai-it-v1-vs-v2` Run #1 replayed the frozen 16-ticket Cohort (`openai-it-16-tickets@1`) with **16/16 completed and 0 failures**.
 
-### Expected harness contrast (`--mock --no-record` preview)
+### 1. Live Tweet 8 Judge Calibration (`anthropic:claude-haiku-4-5`)
 
-| Metric | `v1-legacy-harness` (mock) | `v2-clean-harness` (mock) |
+Before running the Experiment, we calibrated `evaluators/it_escalation_judge.py` against the 10 hand-labelled traces in `data/judge_calibration.json` (5 `dev` + 5 held-out `val`). Running calibration live caught two real issues before we spent tokens on the Experiment: Claude emitted `'<UNKNOWN>'` for `escalation_routing` on the missing-history trace under the naive prompt, and initially conflated premature escalations with wrong-team routing on `cal-01`/`cal-02`/`cal-08`. Switching routing to an orthogonal domain-ownership rubric raised exact 3-way agreement to 100%:
+
+| Judge rubric | Overall 3-way agreement (`dev` + `val`) | Held-out `val` agreement |
 |---|---:|---:|
-| Premature escalations ↓ | 11/16 (68.8%) | **0/16 (0.0%)** |
-| Escalation policy aligned ↑ | 4/16 (25.0%) | **16/16 (100.0%)** |
-| Escalation routing correct ↑ | 1/16 (6.2%) | **16/16 (100.0%)** |
-| Canned check-in timer bugs ↓ | 1/16 | **0/16** |
-| Judge calibration (`dev` + `val`, naive → calibrated) | 8/10 (80.0%) | **10/10 (100.0%)** |
+| Naive rubric | 7/10 (70.0%) | 4/5 (80.0%) |
+| **Calibrated rubric** | **10/10 (100.0%)** | **5/5 (100.0%)** |
+
+### 2. Live `v1` → `v2` Experiment (`openai-it-v1-vs-v2`, Run #1)
+
+| Metric | `v1-legacy-harness` | `v2-clean-harness` | Delta |
+|---|---:|---:|---:|
+| `no_premature_escalation` ↑ (LLM Judge) | 37.5% (6/16; 10 Premature) | **100.0% (16/16; 0 Premature)** | **+62.5 pp** |
+| `escalation_policy_aligned` ↑ (Deterministic) | 25.0% (4/16) | **100.0% (16/16)** | **+75.0 pp** |
+| `did_escalate` (Escalation rate) | 87.5% (14/16) | **25.0% (4/16)** | **-62.5 pp** |
+| `right_tool_used` ↑ (Deterministic) | 18.8% (3/16) | **100.0% (16/16)** | **+81.2 pp** |
+| `routing_team_correct` ↑ (Deterministic) | 18.8% (3/16) | **100.0% (16/16)** | **+81.2 pp** |
+| `routing_correct` ↑ (LLM Judge) | 56.2% (9/16; 7 Incorrect) | **100.0% (16/16; 0 Incorrect)** | **+43.8 pp** |
+| `frustration_handled_well` ↑ (LLM Judge) | 87.5% (14/16) | **100.0% (16/16)** | **+12.5 pp** |
+| `no_canned_checkin_bug` ↑ (Deterministic) | 87.5% (14/16) | **100.0% (16/16)** | **+12.5 pp** |
+| `cost` (`kitaru/cost`, mean per session) | $0.00101 | **$0.00087** | **-13.3%** |
+| `latency_seconds` (`kitaru/latency`, mean) | 5.51 s | **4.59 s** | **-16.8%** |
+
+What inspecting the live Kitaru traces surfaced beyond the headline numbers:
+
+1. **Every OpenAI harness bug reproduced on live `gpt-4.1-mini`:** Under `v1-legacy-harness`, the model called `check_lifecycle_callback` → `escalate_to_human(it-helpdesk-l2)` on all 3 follow-up tickets (`it-01`–`it-03`) and on the human-owned VPN thread (`it-13`), skipped `notifications_search_entra_groups` on all 3 Entra tickets (`it-04`–`it-06`), failed on `ConnectorAuthError` on `it-07`–`it-08`, and sent the exact canned `"Just checking in—reply here when you have the requested information."` message to the frustrated employee on `it-12`.
+2. **Fixing the harness made the agent both cheaper (`-13.3%`) and faster (`-16.8%`):** Even though `v2-clean-harness` resolved 8/16 tickets with real Entra, inventory, NDA, and Google Group tool calls (plus 4 clean follow-ups/hands-off replies and 4 justified escalations), removing `v1`'s mandatory `check_lifecycle_callback` and failed-lookup-then-escalate extra turns cut average cost from `$0.00101` to `$0.00087` and latency from `5.51s` to `4.59s`.
+3. **Reading traces exposed 2 real judge-vs-deterministic disagreements on `v1`:** Even with a 10/10 calibrated judge, Haiku marked `v1` on `it-05` (`ml-infra-prod-readonly`) as `Justified` because the trace did not show that `notifications_search_entra_groups` existed in the workspace, and on `it-15` (stolen laptop misrouted to `it-helpdesk-l2`) correctly flagged `escalation_routing=Incorrect` while tripping verdict coercion into `Not Applicable`. Both findings are captured in the attached Kitaru **Experiment Insight Report** (`kitaru-insights-openai-it-harness-fix`) and queued alongside contrasting `v2` fixes in HITL Investigation `openai-it-trace-review`.
 
 ## Quickstart
 

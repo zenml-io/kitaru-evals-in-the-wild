@@ -55,6 +55,7 @@ def _load_judge_module() -> Any:
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Unable to load judge script at {script}")
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod
     spec.loader.exec_module(mod)
     return mod
 

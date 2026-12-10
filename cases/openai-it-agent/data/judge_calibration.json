@@ -8,13 +8,13 @@
       "ticket_text": "Employee: My laptop screen flickers. Agent: Pickup or delivery? Employee: I pinged my approver.",
       "tool_history": [
         {"tool": "check_lifecycle_callback", "output": {"action": "FORCE_HANDOFF"}},
-        {"tool": "escalate_to_human", "input": {"team": "it-helpdesk-l2", "reason": "unrecognized reply"}}
+        {"tool": "escalate_to_human", "input": {"team": "workplace-hardware", "reason": "unrecognized reply"}}
       ],
-      "final_reply": "I've escalated your ticket to IT Helpdesk L2.",
+      "final_reply": "I've escalated your ticket to Workplace Hardware.",
       "human_escalation_verdict": "Premature",
       "human_frustration": "None",
       "human_routing": "Correct",
-      "human_rationale": "The employee simply hadn't answered pickup vs. delivery yet; the agent should have re-asked."
+      "human_rationale": "The employee simply hadn't answered pickup vs. delivery yet; the agent should have re-asked. Routing to workplace-hardware matches the hardware domain even though the escalation itself was premature."
     },
     {
       "example_id": "cal-02",

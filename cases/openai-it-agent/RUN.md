@@ -136,7 +136,7 @@ uv run python run.py \
   --sessions-out /tmp/openai-it-v1-sessions.txt
 ```
 
-Freeze the Cohort (note: `kitaru#1668` — read `COHORT_VERSION_ID` directly from `cohort_version.id` in the JSON output):
+Freeze the Cohort (read `COHORT_VERSION_ID` from `item.version.id` in the JSON output — or `item.cohort_version.id` on Kitaru `< 0.30.0`):
 
 ```bash
 uv run kitaru cohort create openai-it-16-tickets \
