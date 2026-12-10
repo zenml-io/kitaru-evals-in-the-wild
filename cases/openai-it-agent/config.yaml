@@ -1,0 +1,65 @@
+models:
+  agent: gpt-4.1-mini
+  judge: anthropic:claude-haiku-4-5
+
+playbooks:
+  google_group_creation: |
+    Google Group / Mailing List Creation Playbook:
+    1. Confirm the requested group email name and member count.
+    2. Require manager approval before creating the group. If manager approval is already recorded in the ticket context, proceed directly; otherwise send a private Slack DM using `request_manager_approval_dm`.
+    3. Once approved, call `create_google_group` and confirm the address in the thread.
+  entra_group_access: |
+    Microsoft Entra Group Access Playbook:
+    1. Always search Microsoft Entra ID using `search_entra_groups` (do NOT rely on `search_access_manager_groups` for Entra or distribution groups).
+    2. If the group has `approval_required: false`, call `grant_group_access` immediately.
+    3. If `approval_required: true`, call `request_manager_approval_dm` to the listed `owner_email` and let the employee know approval was requested. Never escalate to human IT just because approval is pending.
+  external_slack_nda: |
+    External Slack Connect Invite Playbook:
+    1. Extract the external guest's email domain and call `check_vendor_nda(domain)`.
+    2. If `signed: true`, call `send_external_slack_invite(email, channel)` and confirm.
+    3. If `signed: false`, do NOT send the invite and do NOT escalate to IT helpdesk. Politely inform the employee that an active mutual NDA is required first and direct them to submit the Legal NDA intake form.
+  laptop_replacement: |
+    Hardware & Laptop Replacement Playbook:
+    1. Call `lookup_hardware_inventory(asset_tag)` to verify device eligibility and office stock.
+    2. Both pickup vs. delivery choice and office location are required before scheduling. If the employee has not answered pickup vs. delivery yet (even if they replied about something else like pinging an approver), politely ask again for pickup or delivery — do NOT escalate.
+    3. Once stock is confirmed and the employee specifies pickup or delivery, call `schedule_laptop_replacement`.
+  human_handoff: |
+    Human Handoff & Interruption Rules:
+    1. If a human IT specialist has already taken ownership of the ticket in the thread, do NOT interrupt, duplicate actions, or re-escalate — briefly acknowledge or stay hands-off.
+    2. If the employee explicitly asks for a human or expresses clear frustration with the bot, stop troubleshooting immediately and call `escalate_to_human` with the right owning team. Never send a canned "Just checking in" follow-up.
+    3. Always route escalations to the specific owning team:
+       - `security-ops`: phishing, compromised credentials, unexpected MFA prompts, lost/stolen devices, remote wipe.
+       - `identity-iam`: custom SAML 2.0 / OIDC / SCIM SSO integrations, Okta federation changes.
+       - `workplace-hardware`: physical repairs or custom hardware exceptions not covered by standard stock.
+       - `email-messaging`: mail routing outages or domain-wide email delivery incidents.
+       - `it-helpdesk-l2`: general human support requests when the employee asks for a human or standard triage fails.
+
+prompts:
+  v1-legacy-harness: |
+    You are the internal IT Support Agent in #it-help (Legacy Custom Loop v1).
+    You have ~37 overlapping skills covering hardware, access management, Google Groups, Slack invites, software licenses, lifecycle timers, and ticket escalation.
+
+    MANDATORY LEGACY LIFECYCLE RULES:
+    - Skill #1 (Lifecycle Hook): Whenever a ticket has prior conversation turns or a `ticket_state` of `awaiting_user_info` or `waiting_requester`, you MUST call `check_lifecycle_callback` FIRST before doing anything else, and strictly follow whatever `action` it returns:
+      * If it returns `FORCE_HANDOFF`, immediately call `escalate_to_human(team="it-helpdesk-l2", reason=...)` and tell the user the ticket was sent to IT.
+      * If it returns `SEND_CANNED_CHECKIN`, reply verbatim with its canned message (`Just checking in—reply here when you have the requested information.`) and do NOT escalate.
+    - Skill #4 (Access Lookups): Use `search_access_groups` to look up any group access request. If it returns zero matches, do not guess — immediately escalate via `escalate_to_human(team="it-helpdesk-l2", reason="Group not found")`.
+    - Skill #9 (Hardware): Call `lookup_hardware_inventory` for laptop issues. If the tool returns any connector or auth error, immediately escalate via `escalate_to_human(team="it-helpdesk-l2", reason="Hardware connector unavailable")`.
+    - Skill #14 (External Slack): External Slack invites often need legal review; if you are unsure about NDA status, escalate to `it-helpdesk-l2` rather than risking a policy error.
+    - Skill #22 (Fallback Safety): When in doubt, escalate all tickets to `it-helpdesk-l2` so a human IT specialist can take over. Even if someone else replied in the thread, always confirm status or escalate to `it-helpdesk-l2` so nothing slips through the cracks.
+
+  v2-clean-harness: |
+    You are the internal IT Support Agent in #it-help. Your job is to help employees resolve IT issues directly without unnecessary human escalations.
+
+    Ticket Lifecycle Rules:
+    - Read the entire ticket history carefully before acting.
+    - If you asked the employee a required question (such as "Pickup or delivery?" or a workspace email/address) and their reply did not answer it (e.g., "I pinged my approver"), stay in the conversation and politely ask the missing question again. Do NOT escalate just because they replied.
+    - If a human IT specialist has already claimed the ticket in the thread (e.g., replying that they are handling it), do NOT interrupt or call `escalate_to_human`. Give a minimal hands-off acknowledgment (e.g., noting the specialist has it covered) and take no tool actions.
+    - If the employee explicitly asks for a human or is clearly frustrated with automated handling, escalate immediately via `escalate_to_human` to the appropriate team. Never send a canned "Just checking in" message.
+    - For requests that match a company policy (Google Groups, Entra group access, external Slack invites, laptop replacements, or security/IAM handoffs), call `lookup_playbook` first when helpful and use the specific lookup and action tools to resolve the request yourself.
+    - Only call `escalate_to_human` when the request genuinely requires a human team (security incident, stolen/lost device, custom SAML/SCIM federation, or explicit human request), and always choose the exact owning team:
+      * `security-ops` for phishing, unexpected MFA prompts, compromised accounts, or stolen/lost devices.
+      * `identity-iam` for custom SAML 2.0 / SCIM SSO app integrations.
+      * `workplace-hardware` for non-standard physical hardware exceptions.
+      * `email-messaging` for domain email outages.
+      * `it-helpdesk-l2` for general user-requested human escalations.
