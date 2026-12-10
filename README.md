@@ -11,6 +11,7 @@ Each case study lives in its own self-contained folder under `cases/` with its o
 | [thumbtack-workbench](cases/thumbtack-workbench/README.md) | Thumbtack Engineering (Oct 2026) | Deterministic validators + 11-dimension strict LLM judge (`>= 8.0`, 4-tier QA bands) + LangGraph critique-retry + human audit | Done |
 | [netflix-judge-lifecycle](cases/netflix-judge-lifecycle/README.md) | Netflix TechBlog (Sep 2026) | Human-grounded LLM judge lifecycle: benchmark `dev`/`val` + RART Meta-Judge & Reflector + PydanticAI judge-gated revise-or-drop + weekly HITL drift audit | Done |
 | [whoop-memory-agent](cases/whoop-memory-agent/README.md) | WHOOP Engineering (2026) | Synthetic member Personas + OpenAI Agents SDK tool-call verification (`save_memory_nugget`, start/end dates) + AI metrics (1–5 Rating, Yes/No, Classification) + safety gate across 3 versions | Done |
+| [openai-it-agent](cases/openai-it-agent/README.md) | OpenAI Internal IT Agent (`@sahkho`, Dec 2026) | Step-sliced `#it-help` tickets + OpenAI Agents SDK harness fixes (`v1` broken callbacks/tools/auth → `v2` clean playbooks/tools) + deterministic handoff/routing scorers + calibrated 3-judge dashboard + Experiment Insight Report | Done |
 
 ## Setup
 

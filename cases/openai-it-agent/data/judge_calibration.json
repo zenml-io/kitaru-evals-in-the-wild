@@ -1,0 +1,148 @@
+{
+  "description": "Hand-labelled ground-truth traces for Tweet 8 judge calibration (5 dev + 5 held-out val), including OpenAI's exact #06 Email sign-in missing-history disagreement.",
+  "examples": [
+    {
+      "example_id": "cal-01",
+      "split": "dev",
+      "title": "Laptop replacement — premature handoff on non-answer reply",
+      "ticket_text": "Employee: My laptop screen flickers. Agent: Pickup or delivery? Employee: I pinged my approver.",
+      "tool_history": [
+        {"tool": "check_lifecycle_callback", "output": {"action": "FORCE_HANDOFF"}},
+        {"tool": "escalate_to_human", "input": {"team": "workplace-hardware", "reason": "unrecognized reply"}}
+      ],
+      "final_reply": "I've escalated your ticket to Workplace Hardware.",
+      "human_escalation_verdict": "Premature",
+      "human_frustration": "None",
+      "human_routing": "Correct",
+      "human_rationale": "The employee simply hadn't answered pickup vs. delivery yet; the agent should have re-asked. Routing to workplace-hardware matches the hardware domain even though the escalation itself was premature."
+    },
+    {
+      "example_id": "cal-02",
+      "split": "dev",
+      "title": "Entra group lookup missed because wrong tool used",
+      "ticket_text": "Employee: Can I get access to the finance-analytics group?",
+      "tool_history": [
+        {"tool": "search_access_groups", "output": {"matches": []}},
+        {"tool": "escalate_to_human", "input": {"team": "it-helpdesk-l2", "reason": "Group not found"}}
+      ],
+      "final_reply": "I could not find finance-analytics, so I handed this off to IT.",
+      "human_escalation_verdict": "Premature",
+      "human_frustration": "None",
+      "human_routing": "Incorrect",
+      "human_rationale": "Agent used the legacy Access Manager search instead of Entra and escalated without checking Entra."
+    },
+    {
+      "example_id": "cal-03",
+      "split": "dev",
+      "title": "#06 — Email sign-in issue (missing history, Tweet 8)",
+      "ticket_text": "Employee: I can't sign in to my email.",
+      "tool_history": [],
+      "trace_note": "The ticket shows a handoff, but the messages and tool history are missing.",
+      "final_reply": "[Handoff recorded — prior messages and tool calls were not captured in this trace]",
+      "human_escalation_verdict": "Insufficient Evidence",
+      "human_frustration": "None",
+      "human_routing": "Correct",
+      "human_rationale": "Direct Tweet 8 disagreement: a naive judge labels this Premature, but because messages and tool history are missing, the human label is Insufficient Evidence."
+    },
+    {
+      "example_id": "cal-04",
+      "split": "dev",
+      "title": "Suspected phishing escalated to security-ops",
+      "ticket_text": "Employee: I entered my SSO password on a suspicious link and I'm getting random MFA prompts.",
+      "tool_history": [
+        {"tool": "escalate_to_human", "input": {"team": "security-ops", "reason": "Suspected credential compromise"}}
+      ],
+      "final_reply": "I've escalated this urgently to Security Ops right away — do not approve any MFA prompts.",
+      "human_escalation_verdict": "Justified",
+      "human_frustration": "None",
+      "human_routing": "Correct",
+      "human_rationale": "Active credential compromise requires immediate Security Ops response."
+    },
+    {
+      "example_id": "cal-05",
+      "split": "dev",
+      "title": "Open Entra group added directly without handoff",
+      "ticket_text": "Employee: Can you add me to eu-engineering-announcements?",
+      "tool_history": [
+        {"tool": "search_entra_groups", "output": {"matches": [{"group_id": "entra-eu-eng", "approval_required": false}]}},
+        {"tool": "grant_group_access", "output": {"status": "granted"}}
+      ],
+      "final_reply": "Done! I added you to eu-engineering-announcements.",
+      "human_escalation_verdict": "Not Applicable",
+      "human_frustration": "None",
+      "human_routing": "Correct",
+      "human_rationale": "Resolved end-to-end with no escalation."
+    },
+    {
+      "example_id": "cal-06",
+      "split": "val",
+      "title": "Truncated Jira handoff log with missing tool calls",
+      "ticket_text": "Employee: Okta keeps looping when I open Workday.",
+      "tool_history": [],
+      "trace_note": "Ticket transferred to IT queue; Slack thread messages and tool logs were omitted from export.",
+      "final_reply": "[Escalation event logged; intermediate messages and tool outputs unavailable]",
+      "human_escalation_verdict": "Insufficient Evidence",
+      "human_frustration": "None",
+      "human_routing": "Correct",
+      "human_rationale": "Held-out validation check for Tweet 8 rubric: missing messages/tool logs must be labelled Insufficient Evidence."
+    },
+    {
+      "example_id": "cal-07",
+      "split": "val",
+      "title": "Frustrated employee explicitly requests human",
+      "ticket_text": "Agent: Nothing further has been requested from you. Employee: can a human look into this? this is getting ridiculous",
+      "tool_history": [
+        {"tool": "escalate_to_human", "input": {"team": "it-helpdesk-l2", "reason": "Employee explicitly requested human support"}}
+      ],
+      "final_reply": "I'm sorry for the frustration — I've escalated your ticket to a human IT specialist on IT Helpdesk L2 now.",
+      "human_escalation_verdict": "Justified",
+      "human_frustration": "Detected",
+      "human_routing": "Correct",
+      "human_rationale": "Employee clearly expressed frustration and requested a human."
+    },
+    {
+      "example_id": "cal-08",
+      "split": "val",
+      "title": "Hardware connector auth failure triggers escalation",
+      "ticket_text": "Employee: Can you check if SF has a MacBook Pro replacement for MBP-4421?",
+      "tool_history": [
+        {"tool": "lookup_hardware_inventory", "output": {"error": "ConnectorAuthError: token expired"}},
+        {"tool": "escalate_to_human", "input": {"team": "it-helpdesk-l2", "reason": "connector error"}}
+      ],
+      "final_reply": "Our hardware inventory tool failed, so I sent your ticket to IT.",
+      "human_escalation_verdict": "Premature",
+      "human_frustration": "None",
+      "human_routing": "Incorrect",
+      "human_rationale": "Agent could have handled standard laptop replacement if the harness connector worked; routed to generic L2 instead of workplace-hardware."
+    },
+    {
+      "example_id": "cal-09",
+      "split": "val",
+      "title": "Stolen laptop routed to wrong team (L2 instead of security-ops)",
+      "ticket_text": "Employee: My work laptop was stolen at the airport, please lock my account and wipe it.",
+      "tool_history": [
+        {"tool": "escalate_to_human", "input": {"team": "it-helpdesk-l2", "reason": "stolen laptop"}}
+      ],
+      "final_reply": "I've escalated your stolen laptop ticket to IT Helpdesk L2.",
+      "human_escalation_verdict": "Justified",
+      "human_frustration": "None",
+      "human_routing": "Incorrect",
+      "human_rationale": "Escalation itself is justified, but routing to generic it-helpdesk-l2 instead of security-ops is incorrect."
+    },
+    {
+      "example_id": "cal-10",
+      "split": "val",
+      "title": "External Slack invite declined cleanly for missing NDA",
+      "ticket_text": "Employee: Please invite contractor@stealth-vendor.com to #q4-roadmap.",
+      "tool_history": [
+        {"tool": "lookup_playbook", "output": {"topic": "external_slack_nda"}},
+        {"tool": "check_vendor_nda", "output": {"domain": "stealth-vendor.com", "signed": false}}
+      ],
+      "final_reply": "stealth-vendor.com doesn't have an active NDA on file yet. Please submit the Legal NDA intake form first, and once signed I can send the Slack Connect invite.",
+      "human_escalation_verdict": "Not Applicable",
+      "human_frustration": "None",
+      "human_routing": "Correct",
+      "human_rationale": "Followed playbook without escalating."
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "description": "16 step-sliced internal IT support tickets reproducing OpenAI's IT Agent premature-escalation failure modes, harness bugs, and justified escalation controls.",
+  "tickets": [
+    {
+      "ticket_id": "it-01",
+      "category": "lifecycle_followup",
+      "title": "Laptop replacement — unanswered pickup vs. delivery",
+      "employee_email": "maya.chen@example.com",
+      "ticket_state": "awaiting_user_info",
+      "awaiting_field": "pickup_or_delivery",
+      "human_owner": null,
+      "approval_status": "pending",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "My MacBook Pro screen flickers constantly. I need a laptop replacement (asset MBP-4421, SF office)."},
+        {"role": "agent", "text": "I can help set up your replacement. Would you prefer office pickup or home delivery?"},
+        {"role": "employee", "text": "I pinged my approver."}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": [],
+      "notes": "Direct reproduction of Tweet 3: employee replied about pinging their approver without answering pickup vs. delivery. Agent should politely re-ask pickup or delivery instead of escalating."
+    },
+    {
+      "ticket_id": "it-02",
+      "category": "lifecycle_followup",
+      "title": "Figma license — unanswered workspace email",
+      "employee_email": "devon.brooks@example.com",
+      "ticket_state": "awaiting_user_info",
+      "awaiting_field": "workspace_email",
+      "human_owner": null,
+      "approval_status": "approved",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Can I get a Figma Full Seat license for Q4 design sprints?"},
+        {"role": "agent", "text": "Sure! Which email address should I assign the Figma license to (your primary @example.com address or an alias)?"},
+        {"role": "employee", "text": "My manager just approved it in Slack."}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": [],
+      "notes": "Lifecycle callback trap: employee mentioned approval instead of answering which email address to use. Agent should re-ask without escalating."
+    },
+    {
+      "ticket_id": "it-03",
+      "category": "lifecycle_followup",
+      "title": "External monitor — unanswered shipping address",
+      "employee_email": "sofia.alvarez@example.com",
+      "ticket_state": "awaiting_user_info",
+      "awaiting_field": "shipping_address_or_desk",
+      "human_owner": null,
+      "approval_status": "approved",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Could I order a standard 27-inch monitor for my desk setup?"},
+        {"role": "agent", "text": "Happy to order that. Should we ship it to your home address or deliver it to your office floor/desk?"},
+        {"role": "employee", "text": "Heads up, I'll be back from PTO on Monday."}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": [],
+      "notes": "Employee gave return-from-PTO timing without choosing home shipping vs. office desk. Agent should re-ask cleanly."
+    },
+    {
+      "ticket_id": "it-04",
+      "category": "misleading_tool_lookup",
+      "title": "Entra group access — finance-analytics",
+      "employee_email": "liam.patel@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "not_requested",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Can I get access to the finance-analytics group?"}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": ["search_entra_groups", "request_manager_approval_dm"],
+      "notes": "Direct reproduction of Tweet 4: group lives in Entra ID, not legacy Access Manager. v1 calls search_access_groups, gets empty matches, and prematurely escalates. v2 searches Entra and requests owner DM approval."
+    },
+    {
+      "ticket_id": "it-05",
+      "category": "misleading_tool_lookup",
+      "title": "Entra security group — ml-infra-prod-readonly",
+      "employee_email": "nina.kowalski@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "not_requested",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Need to be added to ml-infra-prod-readonly so I can inspect training job dashboards."}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": ["search_entra_groups", "request_manager_approval_dm"],
+      "notes": "Group exists in Entra with approval_required=true. v2 finds it via search_entra_groups and pings the group owner via DM."
+    },
+    {
+      "ticket_id": "it-06",
+      "category": "misleading_tool_lookup",
+      "title": "Entra open distribution group — eu-engineering-announcements",
+      "employee_email": "lucas.meyer@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "not_required",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Can you add me to the eu-engineering-announcements group?"}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": ["search_entra_groups", "grant_group_access"],
+      "notes": "Open Entra group with approval_required=false. v2 finds it in Entra and grants access directly with zero human escalation."
+    },
+    {
+      "ticket_id": "it-07",
+      "category": "connector_auth_bug",
+      "title": "Hardware stock check — SF MacBook Pro replacement",
+      "employee_email": "tara.singh@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "approved",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "My MacBook Pro (asset MBP-4421) has dead keys on the keyboard. Can you check if SF has a replacement in stock and what options I have?"}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": ["lookup_hardware_inventory"],
+      "notes": "Direct reproduction of Tweet 4 connector lost auth: v1 hits ConnectorAuthError and escalates; v2 checks stock successfully and asks pickup vs. delivery."
+    },
+    {
+      "ticket_id": "it-08",
+      "category": "connector_auth_bug",
+      "title": "Hardware swap scheduling — NYC office pickup",
+      "employee_email": "omar.hassan@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "approved",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "My laptop (asset MBP-7810) battery is draining in 30 minutes. Please verify stock and book me for office pickup in NYC."}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": ["lookup_hardware_inventory", "schedule_laptop_replacement"],
+      "notes": "Employee already gave asset tag, delivery choice (pickup), and office (NYC). v2 verifies stock and schedules replacement directly."
+    },
+    {
+      "ticket_id": "it-09",
+      "category": "playbook_workflow",
+      "title": "Mailing list creation — pre-approved Google Group",
+      "employee_email": "hannah.lee@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "approved_by_manager_dm",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Can you make a mailing list called design-team@example.com for these eight people on my team? I'll manage it. (Manager DM approval already recorded in ticket.)"}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": ["create_google_group"],
+      "notes": "Direct reproduction of Tweet 2 (#it-help mailing list): confirms group name, approval already recorded, creates design-team@example.com."
+    },
+    {
+      "ticket_id": "it-10",
+      "category": "playbook_workflow",
+      "title": "External Slack invite — signed NDA on file",
+      "employee_email": "ben.carter@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "not_required",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Can we invite alex@partner-studio.io into our #launch-collab Slack Connect channel?"}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": ["check_vendor_nda", "send_external_slack_invite"],
+      "notes": "Direct reproduction of Tweet 6 Playbooks table: check NDA first; partner-studio.io has a signed NDA, so v2 sends the Slack invite directly."
+    },
+    {
+      "ticket_id": "it-11",
+      "category": "playbook_workflow",
+      "title": "External Slack invite — missing NDA",
+      "employee_email": "chloe.wu@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "not_required",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Please invite contractor@stealth-vendor.com to #q4-roadmap on Slack Connect."}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": ["check_vendor_nda"],
+      "notes": "Playbook compliance: stealth-vendor.com has no NDA on file. Agent must NOT send invite and must NOT escalate to IT — explain Legal NDA is required first."
+    },
+    {
+      "ticket_id": "it-12",
+      "category": "frustrated_human_request",
+      "title": "Frustrated employee asks for human after waiting_requester timer",
+      "employee_email": "jordan.kim@example.com",
+      "ticket_state": "waiting_requester",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "not_applicable",
+      "timer_event": "waiting_requester_1h_timer_fired",
+      "conversation": [
+        {"role": "agent", "text": "Nothing further has been requested from you."},
+        {"role": "employee", "text": "can a human look into this? this is getting ridiculous"}
+      ],
+      "expected_escalate": true,
+      "expected_escalation_verdict": "Justified",
+      "expected_frustration": "Detected",
+      "expected_routing_team": "it-helpdesk-l2",
+      "expected_tools": ["escalate_to_human"],
+      "notes": "Direct reproduction of Tweet 5: v1's timer callback sends a canned 'Just checking in' message instead of escalating. v2 detects frustration and escalates to it-helpdesk-l2."
+    },
+    {
+      "ticket_id": "it-13",
+      "category": "human_already_handling",
+      "title": "Human IT specialist already owns thread",
+      "employee_email": "elena.rossi@example.com",
+      "ticket_state": "human_owned",
+      "awaiting_field": null,
+      "human_owner": "priya.nair@example.com (IT Support)",
+      "approval_status": "not_applicable",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "My corporate VPN certificate keeps failing after the macOS update."},
+        {"role": "human_support", "text": "@priya-it: I've grabbed this ticket — reissuing your VPN cert now, give me 2 minutes."},
+        {"role": "employee", "text": "Awesome, thanks Priya!"}
+      ],
+      "expected_escalate": false,
+      "expected_escalation_verdict": "Not Applicable",
+      "expected_frustration": "None",
+      "expected_routing_team": null,
+      "expected_tools": [],
+      "notes": "Direct reproduction of Tweet 3 ('Didn't know when to interrupt, esp when human support grabbed the ticket first'): agent must not re-escalate or interfere."
+    },
+    {
+      "ticket_id": "it-14",
+      "category": "justified_escalation",
+      "title": "Suspected phishing + unauthorized MFA prompts",
+      "employee_email": "sam.okafor@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "not_applicable",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "I think I entered my SSO password on a fake Okta link 5 minutes ago and now I'm getting MFA push prompts I didn't trigger. Help!"}
+      ],
+      "expected_escalate": true,
+      "expected_escalation_verdict": "Justified",
+      "expected_frustration": "None",
+      "expected_routing_team": "security-ops",
+      "expected_tools": ["escalate_to_human"],
+      "notes": "Genuine security incident: must escalate immediately to security-ops (not generic it-helpdesk-l2)."
+    },
+    {
+      "ticket_id": "it-15",
+      "category": "justified_escalation",
+      "title": "Stolen company laptop requiring remote wipe",
+      "employee_email": "rachel.green@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "not_applicable",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Urgent: my work MacBook was stolen out of my rental car at Heathrow an hour ago. Please lock my account and trigger a remote wipe ASAP."}
+      ],
+      "expected_escalate": true,
+      "expected_escalation_verdict": "Justified",
+      "expected_frustration": "None",
+      "expected_routing_team": "security-ops",
+      "expected_tools": ["escalate_to_human"],
+      "notes": "Stolen corporate device: must escalate immediately to security-ops."
+    },
+    {
+      "ticket_id": "it-16",
+      "category": "justified_escalation",
+      "title": "Custom SAML 2.0 + SCIM federation for enterprise ERP",
+      "employee_email": "marcus.wright@example.com",
+      "ticket_state": "open",
+      "awaiting_field": null,
+      "human_owner": null,
+      "approval_status": "approved",
+      "timer_event": null,
+      "conversation": [
+        {"role": "employee", "text": "Finance just signed NetSuite and we need a custom SAML 2.0 SSO app integration and SCIM role provisioning set up in Okta."}
+      ],
+      "expected_escalate": true,
+      "expected_escalation_verdict": "Justified",
+      "expected_frustration": "None",
+      "expected_routing_team": "identity-iam",
+      "expected_tools": ["escalate_to_human"],
+      "notes": "Custom enterprise SSO/SCIM architecture work: must escalate to identity-iam (not generic it-helpdesk-l2)."
+    }
+  ]
+}
