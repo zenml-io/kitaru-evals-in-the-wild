@@ -12,6 +12,7 @@ Each case study lives in its own self-contained folder under `cases/` with its o
 | [netflix-judge-lifecycle](cases/netflix-judge-lifecycle/README.md) | Netflix TechBlog (Sep 2026) | Human-grounded LLM judge lifecycle: benchmark `dev`/`val` + RART Meta-Judge & Reflector + PydanticAI judge-gated revise-or-drop + weekly HITL drift audit | Done |
 | [whoop-memory-agent](cases/whoop-memory-agent/README.md) | WHOOP Engineering (2026) | Synthetic member Personas + OpenAI Agents SDK tool-call verification (`save_memory_nugget`, start/end dates) + AI metrics (1–5 Rating, Yes/No, Classification) + safety gate across 3 versions | Done |
 | [openai-it-agent](cases/openai-it-agent/README.md) | OpenAI Internal IT Agent (`@sahkho`, Dec 2026) | Step-sliced `#it-help` tickets + OpenAI Agents SDK harness fixes (`v1` broken callbacks/tools/auth → `v2` clean playbooks/tools) + deterministic handoff/routing scorers + calibrated 3-judge dashboard + Experiment Insight Report | Done |
+| [databricks-genie-evals](cases/databricks-genie-evals/README.md) | Databricks Genie (Oct 2026) | Local SQLite execution parity (`v1` raw SQL vs. `v2` governed Genie Space) + Unity Catalog table ACL & EMEA Row-Level Security + ambiguity/OOD guardrails + LLM-judge positive bias measurement (`kitaru-pydantic-ai`) | Done |
 
 ## Setup
 
