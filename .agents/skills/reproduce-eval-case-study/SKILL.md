@@ -11,7 +11,7 @@ When writing Anthropic `2.x` judge calls, standalone PEP-723 Kitaru evaluators, 
 
 Start every new case study on a fresh branch off `origin/main`. Read the ZenML LLMOps Database entry and the original blog post, paper, or talk before proposing a design. Check every architecture diagram, rubric table, score threshold, and worked failure/revision example.
 
-If images or charts cannot be fetched directly, give the user the source URL and ask them to share the key diagrams before designing the toy. YouTube talks are completely valid primary sources — ask the user for screen grabs of key slides/diagrams plus the transcript, and cross-check any auto-transcript typos or misspellings against the slides.
+If images or charts cannot be fetched directly, give the user the source URL and ask them to share the key diagrams before designing the toy. For YouTube talks or recorded presentations, **always ask the user for both key slide/diagram screen grabs and the spoken transcript** before designing — slides alone often omit thresholds, speaker details, and failure anecdotes, while auto-transcripts may have typos or misspellings to cross-check against the slides.
 
 **Done when:** you are on a fresh branch off `origin/main` and every phase, rubric dimension, threshold, and worked example from the primary source is accounted for (or explicitly deferred with the user).
 

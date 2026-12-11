@@ -56,3 +56,4 @@ jobs:
           (cd cases/whoop-memory-agent && uv run python run.py --mode v1-baseline --mock --no-record && uv run python run.py --mode v2-naive-tweak --mock --no-record && uv run python run.py --mode v3-calibrated --mock --no-record)
           (cd cases/databricks-genie-evals && uv run python run.py --mode v1-raw-sql --mock --no-record && uv run python run.py --mode v2-governed-genie --mock --no-record)
           (cd cases/openai-it-agent && uv run python run.py --mode v1-legacy-harness --mock --no-record && uv run python run.py --mode v2-clean-harness --mock --no-record && uv run python run.py --calibrate-judge --mock)
+          (cd cases/glean-enterprise-search-evals && uv run python run.py --mode v1-legacy-search --mock --no-record && uv run python run.py --mode v2-enterprise-search --mock --no-record)
