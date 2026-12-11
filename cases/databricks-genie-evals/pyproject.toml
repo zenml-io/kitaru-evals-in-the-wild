@@ -1,0 +1,34 @@
+[project]
+name = "databricks-genie-evals"
+version = "0.1.0"
+description = "Kitaru reproduction of Databricks Genie production evaluation and governance (SQLite execution grading, Unity Catalog RLS/ACL, ambiguity clarification, and LLM-judge positive bias)"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.40.0",
+    "kitaru[cli,worker]>=0.27.8",
+    "kitaru-pydantic-ai>=0.5.0",
+    "openai>=2.0.0",
+    "pydantic>=2.10.0",
+    "pydantic-ai>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "pyyaml>=6.0.0",
+    "rich>=13.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/databricks_genie_evals"]
+
+[tool.uv.exclude-newer-package]
+kitaru = false
+kitaru-pydantic-ai = false
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.11",
+    "ty>=1.0",
+]
