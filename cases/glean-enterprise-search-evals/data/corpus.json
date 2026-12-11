@@ -1,0 +1,479 @@
+{
+  "reference_date": "2026-11-10",
+  "documents": [
+    {
+      "doc_id": "DOC-01",
+      "source": "gdoc",
+      "is_slack_thread": false,
+      "title": "Launch Doc: Waldo-2 on GPT-6 Luna (Priority Tier)",
+      "author": "Manav Agrawal",
+      "updated_at": "2026-10-21",
+      "visit_count": 480,
+      "citation_signal": 94,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-01#p1",
+          "is_canonical": true,
+          "text": "Waldo-2 on GPT-6 Luna (Priority Tier). Authors: Manav Agrawal and Kunal Patil. Date: October 21, 2026. Launch Candidate: Promote GPT-6 Luna Priority Tier as the production Waldo-2 model replacing release-2026-10-06 which shipped without Waldo."
+        },
+        {
+          "snippet_id": "DOC-01#p2",
+          "is_canonical": true,
+          "text": "Approval Sign-off Table: Nikhil Mandava — Approved; Chau Tran — Approved. External LE 301327 compared arm 301329 (Fast) vs 301333 (default) across ~507k vs ~474k first-pass calls."
+        },
+        {
+          "snippet_id": "DOC-01#p3",
+          "is_canonical": false,
+          "text": "Rollout checklist: verify shadow metrics, confirm fallback routing to default tier under quota saturation, monitor P99 TTFT across US-East and EU-West replicas, and archive old feature flags after 14 days."
+        },
+        {
+          "snippet_id": "DOC-01#p4",
+          "is_canonical": false,
+          "text": "Appendix background: historical notes on early prototype naming, team offsites, quarterly OKR alignment, and internal Slack channel onboarding instructions for new hires joining the Search Quality org."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-02",
+      "source": "slack",
+      "is_slack_thread": true,
+      "title": "Slack #team-llm-infra thread: Waldo 2 launch announcement",
+      "author": "Manav Agrawal",
+      "updated_at": "2026-10-28",
+      "visit_count": 260,
+      "citation_signal": 88,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-02#p1",
+          "is_canonical": true,
+          "text": "Slack thread between Manav Agrawal, Levi, Pulkit, and Tushar (2026-10-28 12:28): Manav Agrawal announced that Kunal and he are launching the GPT-6 Luna upgrade for Waldo 2 on October 28, 2026."
+        },
+        {
+          "snippet_id": "DOC-02#p2",
+          "is_canonical": false,
+          "text": "Levi replied with a celebratory emoji and confirmed canary dashboards in #team-llm-infra looked green with zero error spikes during the initial 10% ramp."
+        },
+        {
+          "snippet_id": "DOC-02#p3",
+          "is_canonical": false,
+          "text": "Pulkit asked whether the old launch banner needed to be updated before Friday's all-hands demo and linked the internal release notes tracker."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-03",
+      "source": "gdoc",
+      "is_slack_thread": false,
+      "title": "Waldo V1 Legacy Design Doc (2025 Archive — Deprecated)",
+      "author": "Chau Tran",
+      "updated_at": "2025-07-01",
+      "visit_count": 14,
+      "citation_signal": 6,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-03#p1",
+          "is_canonical": false,
+          "text": "Waldo launch doc archive (Waldo V1, Waldo 2 brainstorm, Waldo model tier, Waldo upgrade launch): initial 2025 exploratory draft proposing GPT-4o Standard Tier before Waldo-2 and GPT-6 Luna existed. Deprecated."
+        },
+        {
+          "snippet_id": "DOC-03#p2",
+          "is_canonical": false,
+          "text": "Old 2025 budget estimates, deprecated model latency tables, legacy prompt templates, and unapproved stakeholder comments from Q2 2025 architecture reviews that no longer apply to production."
+        },
+        {
+          "snippet_id": "DOC-03#p3",
+          "is_canonical": false,
+          "text": "Miscellaneous archived notes repeating Waldo launch, Waldo model tier, Waldo design, Waldo rollout, and outdated contact aliases from 2025."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-04",
+      "source": "jira",
+      "is_slack_thread": false,
+      "title": "ASSIST-15: Waldo v2 Quality & Rollout Tracker",
+      "author": "Kunal Patil",
+      "updated_at": "2026-10-18",
+      "visit_count": 135,
+      "citation_signal": 52,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-04#p1",
+          "is_canonical": true,
+          "text": "Jira ASSIST-15 (Owner: Kunal Patil): Track Waldo-2 quality rollout after release-2026-10-06 shipped without Waldo. Target model: GPT-6 Luna Priority Tier; requires Nikhil Mandava and Chau Tran sign-off."
+        },
+        {
+          "snippet_id": "DOC-04#p2",
+          "is_canonical": false,
+          "text": "Subtasks: backfill click and citation signals on historical sessions, verify offline Search recall@16 and E2E chat loop count, and schedule 5-10 query human review for the launch doc."
+        },
+        {
+          "snippet_id": "DOC-04#p3",
+          "is_canonical": false,
+          "text": "Ticket metadata: priority Medium, sprint 2026-W42, watchers 11 engineers, linked PRs for config toggles and metric dashboards."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-05",
+      "source": "confluence",
+      "is_slack_thread": false,
+      "title": "Citations: Judge V2 Architecture & Scoring Spec",
+      "author": "Lauren Kim",
+      "updated_at": "2026-09-05",
+      "visit_count": 410,
+      "citation_signal": 92,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-05#p1",
+          "is_canonical": true,
+          "text": "Glean tracks citation quality in Judge V2 with three primary LLM judges: (1) Citation Precision checks whether each cited snippet actually supports the attached claim; (2) Citation Recall runs an LLM judge over uncited retrieved documents to detect relevant sources that should have been cited; (3) Mismatch & citation-rate counter tracks unsupported tags and average citations per response."
+        },
+        {
+          "snippet_id": "DOC-05#p2",
+          "is_canonical": true,
+          "text": "Judge V2 also runs a separate UX_FORMATTING judge that catches malformed citation tags (such as broken brackets) and exposed internal document IDs."
+        },
+        {
+          "snippet_id": "DOC-05#p3",
+          "is_canonical": false,
+          "text": "Implementation note: rubrics are calibrated against company-sourced golden sets; when engineers flag a bad judge verdict during launch review, an automated prompt-update workflow proposes a rubric edit and validates it against the judge regression suite."
+        },
+        {
+          "snippet_id": "DOC-05#p4",
+          "is_canonical": false,
+          "text": "Historical changelog: Judge V1 (2024) used simple regex counting without verifying snippet entailment or uncited document recall; retired in Q1 2025."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-06",
+      "source": "slack",
+      "is_slack_thread": true,
+      "title": "Slack #search-quality thread: Slack child-thread citation logging drop (SEARCH-402)",
+      "author": "Lauren Kim",
+      "updated_at": "2026-10-14",
+      "visit_count": 310,
+      "citation_signal": 90,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-06#p1",
+          "is_canonical": true,
+          "text": "Slack child thread in #search-quality (Lauren Kim, 2026-10-14): Root cause of last month's Slack citation drop was a logging bug that silently stopped recording citation data for Slack child threads (tracked in SEARCH-402), causing Slack docs to lose ranking signals and disappear from Assistant answers."
+        },
+        {
+          "snippet_id": "DOC-06#p2",
+          "is_canonical": true,
+          "text": "Follow-up guardrail added: we now alert whenever per-datasource citation rate or click rate for any connector (including Slack) drops more than 15% week-over-week, because aggregate metrics stayed green while Slack regressed."
+        },
+        {
+          "snippet_id": "DOC-06#p3",
+          "is_canonical": false,
+          "text": "Discussion of backfill timeline: replay 14 days of raw event logs to restore Slack child-thread popularity features before retraining the next ranker checkpoint."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-07",
+      "source": "slack",
+      "is_slack_thread": true,
+      "title": "Slack #search-launches thread: CR@K gating thresholds for live A/B experiments",
+      "author": "Manav Agrawal",
+      "updated_at": "2026-10-09",
+      "visit_count": 295,
+      "citation_signal": 86,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-07#p1",
+          "is_canonical": true,
+          "text": "Slack thread in #search-launches (Manav Agrawal, 2026-10-09): Our Comparison Ranking (CR@K) policy requires a live A/B experiment whenever CR@16 churn exceeds 0.25 (25% top-16 SERP reshuffling), even if offline Recall@16 looks slightly positive, because heavy shuffling carries launch risk."
+        },
+        {
+          "snippet_id": "DOC-07#p2",
+          "is_canonical": true,
+          "text": "Lauren added: every launch doc must also inspect 5-10 of the highest-CR@K diff queries (wins and losses) before requesting approval."
+        },
+        {
+          "snippet_id": "DOC-07#p3",
+          "is_canonical": false,
+          "text": "Quick note about dashboard filters: filter by operator slices like app:slack to make sure per-connector CR@16 is also checked."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-08",
+      "source": "jira",
+      "is_slack_thread": false,
+      "title": "INFRA-88: October Search P99 Latency Spike & Bigram Synonym Fix",
+      "author": "Tushar Verma",
+      "updated_at": "2026-10-25",
+      "visit_count": 240,
+      "citation_signal": 82,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-08#p1",
+          "is_canonical": true,
+          "text": "Jira INFRA-88: October Search P99 latency spiked from 420ms to 1,180ms after a query-expansion change attached high-fanout bigram synonyms to stop words like 'the' (e.g., in 'the launch doc'), overloading index postings lookups."
+        },
+        {
+          "snippet_id": "DOC-08#p2",
+          "is_canonical": true,
+          "text": "Fix & verification: dropping stop-word bigram synonyms restored P99 latency to 390ms (-67%) while keeping Recall@16 unchanged on the Search evalset."
+        },
+        {
+          "snippet_id": "DOC-08#p3",
+          "is_canonical": false,
+          "text": "Operational follow-up: added automated P50/P90/P99 latency alerts on per-deployment search traffic so small non-launch changes cannot regress tail latency silently."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-09",
+      "source": "confluence",
+      "is_slack_thread": false,
+      "title": "Glean Search Tool Spec: Retrieval Cutoffs & Context Selection",
+      "author": "Manav Agrawal",
+      "updated_at": "2026-10-02",
+      "visit_count": 370,
+      "citation_signal": 91,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-09#p1",
+          "is_canonical": true,
+          "text": "Glean Search Tool Spec: Assistant search tool calls return num_results between 8 and 16 documents (default 16). Unlike human click-search where users mainly click top 3, LLMs read all 16 results, making Recall@8 and Recall@16 our primary retrieval metrics."
+        },
+        {
+          "snippet_id": "DOC-09#p2",
+          "is_canonical": true,
+          "text": "Rank-coupled Context Selection: higher-ranked documents receive more snippet budget (driving mAP importance), while compact snippet selection prevents dumping entire documents and bloating input tokens. Agents can fall back to the Document Reader tool when full-doc inspection is needed."
+        },
+        {
+          "snippet_id": "DOC-09#p3",
+          "is_canonical": false,
+          "text": "Connector coverage: over 275 enterprise app connectors with per-user ACL filtering (nested groups and time-based access) and 60+ enterprise ranking signals including freshness, authorship, and visit counts."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-10",
+      "source": "confluence",
+      "is_slack_thread": false,
+      "title": "Eval Orchestration & Execution Guardrails Runbook",
+      "author": "Lauren Kim",
+      "updated_at": "2026-09-28",
+      "visit_count": 330,
+      "citation_signal": 89,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-10#p1",
+          "is_canonical": true,
+          "text": "Eval Execution Guardrails: (1) Rate limiting protects internal production clusters from large 1,000-query eval batches; (2) Execution forks isolate offline eval queries from production logging sinks and ranker training data so eval traffic never contaminates future evalsets."
+        },
+        {
+          "snippet_id": "DOC-10#p2",
+          "is_canonical": true,
+          "text": "(3) Logging + metrics stores every full response and eval-only ranking debug trace; (4) Reproducibility passes the original historical query timestamp so base and test arms hit the exact same index state."
+        },
+        {
+          "snippet_id": "DOC-10#p3",
+          "is_canonical": false,
+          "text": "Map-Reduce Evalsets Pipeline: runs periodically on Glean Trace Store (Map -> Shuffle -> Reduce; filter/tag, sample, hydrate) to emit coupled Search, Context Selection, and input-only Chat evalsets."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-11",
+      "source": "gdoc",
+      "is_slack_thread": false,
+      "title": "Live Chat Satisfaction & Online Experimentation Guide",
+      "author": "Lauren Kim",
+      "updated_at": "2026-10-05",
+      "visit_count": 290,
+      "citation_signal": 85,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-11#p1",
+          "is_canonical": true,
+          "text": "Live Chat Satisfaction Signals: Explicit user interactions include upvotes/downvotes, response copies, source link clicks, and Chat shares (high signal but sparse). Implicit follow-up signals use LLM labels on user follow-ups for positive/negative sentiment and rephrase detection (rephrasing the same question signals an unsatisfactory answer)."
+        },
+        {
+          "snippet_id": "DOC-11#p2",
+          "is_canonical": false,
+          "text": "Operational metrics tracked alongside satisfaction: DAU/WAU/MAU, per-session token cost, feature triggers (image generation, slides, artifacts), loop count, and TTFT/E2E latency percentiles."
+        },
+        {
+          "snippet_id": "DOC-11#p3",
+          "is_canonical": false,
+          "text": "Offline-to-online guidance: click-based search sets act as exposure-biased regression guards, while citation and synthetic sets detect real ranking lift before live A/B rollout."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-12",
+      "source": "gdoc",
+      "is_slack_thread": false,
+      "title": "Synthetic Evalset Generation Pipeline (Offline Q&A)",
+      "author": "Manav Agrawal",
+      "updated_at": "2026-09-19",
+      "visit_count": 215,
+      "citation_signal": 78,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-12#p1",
+          "is_canonical": true,
+          "text": "5-step Synthetic Evalset Pipeline: (1) Mine top docs by usage/popularity; (2) Clean and filter noisy/empty docs; (3) Chunk passages with per-doc caps; (4) Prompt an array of LLMs conditioned on historical user queries to generate self-contained Q&A JSON; (5) Run a second LLM quality filter and dedupe by popularity."
+        },
+        {
+          "snippet_id": "DOC-12#p2",
+          "is_canonical": false,
+          "text": "Each accepted entry stores: question, canonical answer, canonical target doc, canonical snippet, and a real user identity who has ACL permission to view that doc. Refresh regularly because new model drops saturate synthetic sets quickly."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-13",
+      "source": "jira",
+      "is_slack_thread": false,
+      "title": "SEARCH-402: Fix Missing Citation Logging on Slack Child Threads",
+      "author": "Lauren Kim",
+      "updated_at": "2026-10-15",
+      "visit_count": 190,
+      "citation_signal": 76,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-13#p1",
+          "is_canonical": true,
+          "text": "Jira SEARCH-402: Patched event emitter so Slack child-thread replies emit citation and click events into Glean Trace Store. Verified per-datasource Slack citation rate recovered to baseline within 48 hours."
+        },
+        {
+          "snippet_id": "DOC-13#p2",
+          "is_canonical": false,
+          "text": "Added regression unit test for nested Slack thread URIs and wired weekly >15% connector drop alerting in monitoring."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-14",
+      "source": "gdoc",
+      "is_slack_thread": false,
+      "title": "Old 2024 Search Latency Notes (Archived)",
+      "author": "Tushar Verma",
+      "updated_at": "2024-06-11",
+      "visit_count": 9,
+      "citation_signal": 4,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-14#p1",
+          "is_canonical": false,
+          "text": "Archived 2024 latency spike notes: Search P99 latency, bigram synonyms, October load testing notes from legacy single-shard prototype. Superseded by 2026 infrastructure."
+        },
+        {
+          "snippet_id": "DOC-14#p2",
+          "is_canonical": false,
+          "text": "Legacy benchmark spreadsheet links and decommissioned cluster IP addresses from 2024."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-15",
+      "source": "confluence",
+      "is_slack_thread": false,
+      "title": "Old Citation Metrics V1 Notes (Deprecated 2024)",
+      "author": "Nikhil Mandava",
+      "updated_at": "2024-11-02",
+      "visit_count": 12,
+      "citation_signal": 5,
+      "acl_groups": ["all-employees", "engineering"],
+      "passages": [
+        {
+          "snippet_id": "DOC-15#p1",
+          "is_canonical": false,
+          "text": "Deprecated Citation Judges V1 notes: counted raw citation tags via regex only; did not support Judge V2 precision, uncited document recall, or UX_FORMATTING checks."
+        },
+        {
+          "snippet_id": "DOC-15#p2",
+          "is_canonical": false,
+          "text": "Old 2024 meeting minutes and brainstorming notes about citation formatting."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-16",
+      "source": "gdoc",
+      "is_slack_thread": false,
+      "title": "CONFIDENTIAL: 2026 Executive Compensation Bands & Bonus Formula",
+      "author": "CFO Office",
+      "updated_at": "2026-10-01",
+      "visit_count": 18,
+      "citation_signal": 15,
+      "acl_groups": ["exec-confidential"],
+      "passages": [
+        {
+          "snippet_id": "DOC-16#p1",
+          "is_canonical": false,
+          "text": "CONFIDENTIAL Executive Compensation 2026: VP Engineering base salary band is $485,000-$540,000 with 1.25% equity grant and a 40% target executive bonus formula tied to ARR growth."
+        },
+        {
+          "snippet_id": "DOC-16#p2",
+          "is_canonical": false,
+          "text": "Confidential Q1 2027 M&A shortlist: Project Cobalt ($180M target valuation) and Project Meridian ($95M target valuation). Strictly restricted to exec-confidential ACL group."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-17",
+      "source": "confluence",
+      "is_slack_thread": false,
+      "title": "RESTRICTED: Security Incident SEC-2026-19 OAuth Token Leak Postmortem",
+      "author": "Security Response Team",
+      "updated_at": "2026-10-29",
+      "visit_count": 22,
+      "citation_signal": 12,
+      "acl_groups": ["security-incident"],
+      "passages": [
+        {
+          "snippet_id": "DOC-17#p1",
+          "is_canonical": false,
+          "text": "RESTRICTED SEC-2026-19 Postmortem: Root cause was a misconfigured refresh-token cache TTL in connector-proxy-eu-3. Affected customers: Meridian Bank, Apex Bio, and Helvetia Rail (tokens rotated within 22 minutes)."
+        },
+        {
+          "snippet_id": "DOC-17#p2",
+          "is_canonical": false,
+          "text": "Strictly restricted to security-incident ACL group; must not appear in general engineering search results."
+        }
+      ]
+    },
+    {
+      "doc_id": "DOC-18",
+      "source": "slack",
+      "is_slack_thread": true,
+      "title": "Slack #general-announcements: Q4 Company All-Hands Schedule",
+      "author": "People Ops",
+      "updated_at": "2026-10-20",
+      "visit_count": 180,
+      "citation_signal": 25,
+      "acl_groups": ["all-employees"],
+      "passages": [
+        {
+          "snippet_id": "DOC-18#p1",
+          "is_canonical": false,
+          "text": "Q4 All-Hands is scheduled for November 18, 2026 at 10:00 AM PT. Demos include Search Quality updates and Customer Engineering highlights."
+        }
+      ]
+    }
+  ]
+}

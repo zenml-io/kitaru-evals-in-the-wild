@@ -1,0 +1,8 @@
+models:
+  generator: "openai:gpt-4.1-mini"
+  judge: "anthropic:claude-haiku-4-5"
+
+retrieval:
+  top_k: 4
+  max_context_chars: 2200
+  max_loops: 2
