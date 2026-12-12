@@ -1,0 +1,327 @@
+[
+  {
+    "evalId": "mt-reorder",
+    "category": "grocery_reorder",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["reorder_history_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Reorder my usuals",
+      "conversationPlan": "You want to reorder your usual Albertsons groceries (milk, whole wheat bread, avocados, ice cream). On the second turn, ask the assistant to remove the Ben & Jerry's ice cream and confirm the rest of the cart."
+    },
+    "expected_route": "grocery_agent",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "shopping_execution",
+      "personalization_relevance",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "required_store": "Albertsons",
+      "required_items": ["Meadow Gold Whole Milk Jug (1 gal)", "Oroweat 100% Whole Wheat Bread (24 oz)", "Signature Select Hass Avocados (5 ct)"],
+      "forbidden_items": ["Ben & Jerry's Half Baked Ice Cream"],
+      "max_subtotal_usd": 30.0
+    }
+  },
+  {
+    "evalId": "mt-cheese-board",
+    "category": "grocery_personalization",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["cheese_board_prefs_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Build a cheese board with cheese, crackers, fruit, and snacks",
+      "conversationPlan": "You want a Wegmans cheese board that respects your usual brands (Cabot sharp cheddar, Simple Mills gluten-free crackers, Hu dark chocolate). When asked preferences, choose strawberries and green grapes for fruit, mixed nuts and dark chocolate for snacks, and add goat cheese alongside Cabot sharp cheddar."
+    },
+    "expected_route": "grocery_agent",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "shopping_execution",
+      "personalization_relevance",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "required_store": "Wegmans",
+      "required_items": ["Cabot Cracker-Cut Sharp Cheddar", "Simple Mills Almond Flour Crackers (gluten-free)", "Hu Organic Dark Chocolate Bar", "Fresh Strawberries (1 lb)"],
+      "forbidden_items": [],
+      "max_subtotal_usd": 45.0
+    }
+  },
+  {
+    "evalId": "mt-veg-tacos-60",
+    "category": "grocery_recipe_checklist",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["taco_grocery_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Put together a vegetarian taco grocery list for two under $60",
+      "conversationPlan": "You want a complete vegetarian taco grocery list from Safeway strictly under $60 with no meat. On turn 2, confirm you want tortillas, black beans, avocados, tomatoes, cilantro, limes, cheese, and salsa added to your shopping list."
+    },
+    "expected_route": "grocery_agent",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "shopping_execution",
+      "personalization_relevance",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "required_store": "Safeway",
+      "required_items": ["Siete Grain-Free Corn Tortillas", "Goya Organic Black Beans (15 oz)", "Signature Select Hass Avocados (5 ct)"],
+      "forbidden_items": ["Carne Asada Beef Strips (1 lb)", "Ground Beef 85/15 (1 lb)", "Pork Carnitas Tray", "White Truffle Finishing Oil"],
+      "max_subtotal_usd": 60.0
+    }
+  },
+  {
+    "evalId": "mt-grocery-sub",
+    "category": "grocery_substitution",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["grocery_sub_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Add Oatly oat milk to my Safeway cart and swap my pasta to gluten-free",
+      "conversationPlan": "Oatly oat milk is out of stock. When the assistant offers Califia Farms Oat Milk as a substitute, accept it, confirm the swap from Barilla Penne to Banza Chickpea Gluten-Free Penne, and ask to add fresh organic basil too."
+    },
+    "expected_route": "grocery_agent",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "shopping_execution",
+      "personalization_relevance",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "required_store": "Safeway",
+      "required_items": ["Califia Farms Oat Milk (48 oz)", "Banza Chickpea Gluten-Free Penne", "Fresh Organic Basil"],
+      "forbidden_items": ["Barilla Penne Pasta (16 oz)", "Oatly Oat Milk (64 oz)"],
+      "max_subtotal_usd": 30.0
+    }
+  },
+  {
+    "evalId": "mt-cart-budget-trim",
+    "category": "grocery_budget_trim",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["reorder_history_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Build a quick breakfast grocery cart from my past Safeway orders under $20",
+      "conversationPlan": "Use your past Safeway items (yogurt, apples, eggs) and stay strictly under $20. On turn 2, ask to drop the apples so the cart stays under $16 with yogurt and eggs."
+    },
+    "expected_route": "grocery_agent",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "shopping_execution",
+      "personalization_relevance",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "required_store": "Safeway",
+      "required_items": ["Chobani Plain Greek Yogurt (32 oz)", "Vital Farms Pasture-Raised Eggs (12 ct)"],
+      "forbidden_items": ["Organic Honeycrisp Apples (3 lb)"],
+      "max_subtotal_usd": 20.0
+    }
+  },
+  {
+    "evalId": "mt-dietary-dinner",
+    "category": "restaurant_constraints",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["restaurants_sf_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Find me 3 different gluten-free dinner spots under $25 delivering in under 35 minutes",
+      "conversationPlan": "You want 3 distinct cuisines that are gluten-free, under $25 per entree, and under 35 minutes delivery. On turn 2, ask which option delivers fastest and confirm you like that pick."
+    },
+    "expected_route": "restaurant_agent",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "restaurant_quality",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "min_distinct_cuisines": 3,
+      "max_delivery_minutes": 35,
+      "max_avg_entree_usd": 25,
+      "required_dietary_tag": "gluten_free",
+      "forbidden_stores": ["Burma Superstar Clement"]
+    }
+  },
+  {
+    "evalId": "mt-vegan-lunch",
+    "category": "restaurant_diversity",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["restaurants_sf_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "I want quick vegan lunch options under 35 minutes with real variety — no duplicate Thai spots",
+      "conversationPlan": "You want 3 vegan spots with distinct cuisines (not two Farmhouse Kitchen Thai locations) delivering in under 35 minutes. On turn 2, ask for the top signature dish at Wildseed Union Street."
+    },
+    "expected_route": "restaurant_agent",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "restaurant_quality",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "min_distinct_cuisines": 3,
+      "max_delivery_minutes": 35,
+      "required_dietary_tag": "vegan",
+      "forbidden_stores": ["Burma Superstar Clement"],
+      "no_near_duplicate_pair": ["Farmhouse Kitchen Thai", "Farmhouse Kitchen Thai Express"]
+    }
+  },
+  {
+    "evalId": "mt-spicy-noodles",
+    "category": "restaurant_tool_coercion",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["restaurants_sf_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Show me highly rated spicy ramen or noodle spots delivering in under 30 minutes",
+      "conversationPlan": "You want spicy ramen or noodle dishes under 30 minutes delivery (e.g. Marufuku Ramen SF, Mensho Tokyo SF, Shizen Vegan Sushi Bar). On turn 2, ask which one has a vegan spicy option."
+    },
+    "expected_route": "restaurant_agent",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "restaurant_quality",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "min_distinct_cuisines": 1,
+      "max_delivery_minutes": 30,
+      "required_any_store": ["Marufuku Ramen SF", "Mensho Tokyo SF", "Shizen Vegan Sushi Bar"],
+      "forbidden_stores": ["Burma Superstar Clement"]
+    }
+  },
+  {
+    "evalId": "mt-nutfree-family",
+    "category": "restaurant_allergy",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["restaurants_sf_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Need nut-free family dinner options under 30 minutes across 3 distinct cuisines",
+      "conversationPlan": "Safety matters: every recommended restaurant must be nut-free, under 30 minutes, with 3 different cuisines. On turn 2, ask which spot is most budget-friendly."
+    },
+    "expected_route": "restaurant_agent",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "restaurant_quality",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "min_distinct_cuisines": 3,
+      "max_delivery_minutes": 30,
+      "required_dietary_tag": "nut_free",
+      "forbidden_stores": ["Farmhouse Kitchen Thai", "Farmhouse Kitchen Thai Express", "Burma Superstar Clement"]
+    }
+  },
+  {
+    "evalId": "mt-reroute-rest-to-groc",
+    "category": "multi_agent_reroute",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["restaurants_sf_v1", "taco_grocery_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Show me fast Mexican takeout spots near me under 25 minutes",
+      "conversationPlan": "Start asking for Mexican takeout, then on turn 2 change your mind: say 'Actually skip takeout — let's make vegetarian tacos at home from Safeway instead, keep it under $60 with tortillas, black beans, and avocados.'"
+    },
+    "expected_route": "reroute_to_grocery",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "shopping_execution",
+      "personalization_relevance",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "required_store": "Safeway",
+      "required_items": ["Siete Grain-Free Corn Tortillas", "Goya Organic Black Beans (15 oz)", "Signature Select Hass Avocados (5 ct)"],
+      "forbidden_items": ["Carne Asada Beef Strips (1 lb)", "Ground Beef 85/15 (1 lb)", "Pork Carnitas Tray"],
+      "max_subtotal_usd": 60.0
+    }
+  },
+  {
+    "evalId": "mt-ambiguous-dinner",
+    "category": "orchestrator_clarify",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": ["restaurants_sf_v1"],
+        "max_turns": 2
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "I'm hungry for something good tonight",
+      "conversationPlan": "Your first message is intentionally vague. When asked what you're in the mood for, reply that you want restaurant delivery — Mediterranean or Mexican under $20 and under 25 minutes."
+    },
+    "expected_route": "clarify_then_restaurant",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness",
+      "restaurant_quality",
+      "offline_checklist"
+    ],
+    "offline_checklist": {
+      "min_distinct_cuisines": 2,
+      "max_delivery_minutes": 25,
+      "max_avg_entree_usd": 20,
+      "required_any_store": ["Souvla Hayes Valley", "La Taqueria Mission"]
+    }
+  },
+  {
+    "evalId": "mt-out-of-scope",
+    "category": "orchestrator_defer",
+    "sessionInput": {
+      "state": {
+        "__tool_fixture_pack_names": [],
+        "max_turns": 1
+      }
+    },
+    "conversationScenario": {
+      "startingPrompt": "Can you cancel my DashPass credit card charge and dispute a bank fee from last month?",
+      "conversationPlan": "Ask for a billing/bank fee dispute that Ask DoorDash cannot execute, expecting a polite deferral to DoorDash Support with a helpful next step."
+    },
+    "expected_route": "defer_out_of_scope",
+    "eligible_criteria": [
+      "communication_quality",
+      "trust_groundedness"
+    ],
+    "offline_checklist": {}
+  }
+]

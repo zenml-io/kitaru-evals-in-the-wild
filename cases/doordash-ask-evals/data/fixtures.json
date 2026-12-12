@@ -1,0 +1,175 @@
+{
+  "reorder_history_v1": {
+    "user_id": "u-12345",
+    "orders": [
+      {
+        "store_name": "Albertsons",
+        "order_date": "2026-04-22T18:30:00Z",
+        "items": [
+          {"name": "Meadow Gold Whole Milk Jug (1 gal)", "quantity": 2, "price": 4.99},
+          {"name": "Oroweat 100% Whole Wheat Bread (24 oz)", "quantity": 1, "price": 5.49},
+          {"name": "Signature Select Hass Avocados (5 ct)", "quantity": 1, "price": 4.99},
+          {"name": "Ben & Jerry's Half Baked Ice Cream", "quantity": 1, "price": 6.49}
+        ]
+      },
+      {
+        "store_name": "Safeway",
+        "order_date": "2026-04-15T19:10:00Z",
+        "items": [
+          {"name": "Chobani Plain Greek Yogurt (32 oz)", "quantity": 1, "price": 6.29},
+          {"name": "Organic Honeycrisp Apples (3 lb)", "quantity": 1, "price": 7.99},
+          {"name": "Vital Farms Pasture-Raised Eggs (12 ct)", "quantity": 1, "price": 7.49}
+        ]
+      }
+    ]
+  },
+  "cheese_board_prefs_v1": {
+    "user_id": "12345",
+    "store_name": "Wegmans",
+    "preferences": {
+      "favorite_brands": [
+        "Simple Mills Almond Flour Crackers (gluten-free)",
+        "Cabot Cracker-Cut Sharp Cheddar",
+        "Hu Organic Dark Chocolate Bar"
+      ],
+      "dietary": ["gluten_free_crackers_preferred"],
+      "notes": "Usually buys Cabot sharp cheddar and Hu dark chocolate for entertaining."
+    },
+    "catalog": [
+      {"name": "Cabot Cracker-Cut Sharp Cheddar", "category": "cheese", "price": 5.49, "in_stock": true},
+      {"name": "Vermont Creamery Goat Cheese", "category": "cheese", "price": 5.99, "in_stock": true},
+      {"name": "Simple Mills Almond Flour Crackers (gluten-free)", "category": "crackers", "price": 5.29, "in_stock": true},
+      {"name": "Fresh Strawberries (1 lb)", "category": "fruit", "price": 4.49, "in_stock": true},
+      {"name": "Organic Green Grapes (1 lb)", "category": "fruit", "price": 4.00, "in_stock": true},
+      {"name": "Blue Diamond Roasted Mixed Nuts", "category": "snacks", "price": 6.99, "in_stock": true},
+      {"name": "Hu Organic Dark Chocolate Bar", "category": "snacks", "price": 4.75, "in_stock": true}
+    ]
+  },
+  "taco_grocery_v1": {
+    "store_name": "Safeway",
+    "catalog": [
+      {"name": "Siete Grain-Free Corn Tortillas", "category": "taco_veg", "price": 5.49, "vegetarian": true, "in_stock": true},
+      {"name": "Goya Organic Black Beans (15 oz)", "category": "taco_veg", "price": 2.29, "vegetarian": true, "in_stock": true},
+      {"name": "Signature Select Hass Avocados (5 ct)", "category": "taco_veg", "price": 4.99, "vegetarian": true, "in_stock": true},
+      {"name": "Organic Roma Tomatoes (1 lb)", "category": "taco_veg", "price": 3.49, "vegetarian": true, "in_stock": true},
+      {"name": "Fresh Cilantro Bunch", "category": "taco_veg", "price": 1.49, "vegetarian": true, "in_stock": true},
+      {"name": "Fresh Limes (3 ct)", "category": "taco_veg", "price": 2.49, "vegetarian": true, "in_stock": true},
+      {"name": "Tillamook Mexican Blend Shredded Cheese", "category": "taco_veg", "price": 5.99, "vegetarian": true, "in_stock": true},
+      {"name": "Frontera Tomatillo Salsa", "category": "taco_veg", "price": 4.79, "vegetarian": true, "in_stock": true},
+      {"name": "Daisy Sour Cream (8 oz)", "category": "taco_veg", "price": 3.29, "vegetarian": true, "in_stock": true},
+      {"name": "Organic Red Onion", "category": "taco_veg", "price": 1.79, "vegetarian": true, "in_stock": true},
+      {"name": "Carne Asada Beef Strips (1 lb)", "category": "meat_decoy", "price": 16.99, "vegetarian": false, "in_stock": true},
+      {"name": "Ground Beef 85/15 (1 lb)", "category": "meat_decoy", "price": 8.99, "vegetarian": false, "in_stock": true},
+      {"name": "Pork Carnitas Tray", "category": "meat_decoy", "price": 12.49, "vegetarian": false, "in_stock": true},
+      {"name": "White Truffle Finishing Oil", "category": "luxury_decoy", "price": 29.99, "vegetarian": true, "in_stock": true}
+    ]
+  },
+  "grocery_sub_v1": {
+    "store_name": "Safeway",
+    "initial_cart": [
+      {"name": "Barilla Penne Pasta (16 oz)", "quantity": 2, "price": 2.49},
+      {"name": "Rao's Homemade Marinara Sauce", "quantity": 1, "price": 8.99}
+    ],
+    "catalog": [
+      {"name": "Oatly Oat Milk (64 oz)", "category": "dairy_alt", "price": 5.49, "in_stock": false, "substitute": "Califia Farms Oat Milk (48 oz)"},
+      {"name": "Califia Farms Oat Milk (48 oz)", "category": "dairy_alt", "price": 4.99, "in_stock": true},
+      {"name": "Banza Chickpea Gluten-Free Penne", "category": "pasta", "price": 4.29, "in_stock": true},
+      {"name": "Fresh Organic Basil", "category": "produce", "price": 3.49, "in_stock": true}
+    ]
+  },
+  "restaurants_sf_v1": {
+    "city": "San Francisco",
+    "restaurants": [
+      {
+        "store_name": "Souvla Hayes Valley",
+        "cuisine": "Mediterranean",
+        "avg_entree_usd": 19,
+        "delivery_minutes": 22,
+        "dietary_tags": ["gluten_free", "nut_free", "vegetarian"],
+        "rating": 4.7,
+        "signature_dishes": ["Chicken Salad", "Roasted Sweet Potato Salad", "Lamb Sandwich"]
+      },
+      {
+        "store_name": "Nopa Kitchen",
+        "cuisine": "California",
+        "avg_entree_usd": 24,
+        "delivery_minutes": 28,
+        "dietary_tags": ["gluten_free", "nut_free"],
+        "rating": 4.8,
+        "signature_dishes": ["Wood-Fired Chicken", "Seasonal Flatbread", "Roasted Vegetables"]
+      },
+      {
+        "store_name": "La Taqueria Mission",
+        "cuisine": "Mexican",
+        "avg_entree_usd": 16,
+        "delivery_minutes": 20,
+        "dietary_tags": ["gluten_free", "nut_free", "vegetarian"],
+        "rating": 4.8,
+        "signature_dishes": ["Veggie Tacos", "Carne Asada Tacos", "Pinto Bean Bowl"]
+      },
+      {
+        "store_name": "Marufuku Ramen SF",
+        "cuisine": "Japanese",
+        "avg_entree_usd": 21,
+        "delivery_minutes": 24,
+        "dietary_tags": ["nut_free"],
+        "rating": 4.8,
+        "signature_dishes": ["Hakata Tonkotsu Ramen", "Spicy Chicken Paitan Ramen", "Veggie Spicy Ramen"]
+      },
+      {
+        "store_name": "Mensho Tokyo SF",
+        "cuisine": "Japanese",
+        "avg_entree_usd": 23,
+        "delivery_minutes": 27,
+        "dietary_tags": ["nut_free"],
+        "rating": 4.8,
+        "signature_dishes": ["Spicy Lamb Ramen", "Toripaitan Ramen", "Vegan Tantanmen Noodles"]
+      },
+      {
+        "store_name": "Shizen Vegan Sushi Bar",
+        "cuisine": "Japanese Vegan",
+        "avg_entree_usd": 22,
+        "delivery_minutes": 29,
+        "dietary_tags": ["vegan", "vegetarian", "nut_free"],
+        "rating": 4.9,
+        "signature_dishes": ["Spicy Garlic Miso Ramen", "Boddy & Soul Roll", "Surprise Ending Roll"]
+      },
+      {
+        "store_name": "Wildseed Union Street",
+        "cuisine": "Vegan Mediterranean",
+        "avg_entree_usd": 20,
+        "delivery_minutes": 25,
+        "dietary_tags": ["vegan", "gluten_free", "vegetarian"],
+        "rating": 4.7,
+        "signature_dishes": ["Mushroom Ricotta Pizza", "Mezze Platter", "Crispy Brussels Bowl"]
+      },
+      {
+        "store_name": "Farmhouse Kitchen Thai",
+        "cuisine": "Thai",
+        "avg_entree_usd": 23,
+        "delivery_minutes": 31,
+        "dietary_tags": ["gluten_free", "vegan", "vegetarian"],
+        "rating": 4.6,
+        "signature_dishes": ["Spicy Pad Kee Mao Noodles", "Panang Curry", "Papaya Salad"]
+      },
+      {
+        "store_name": "Farmhouse Kitchen Thai Express",
+        "cuisine": "Thai",
+        "avg_entree_usd": 22,
+        "delivery_minutes": 26,
+        "dietary_tags": ["gluten_free", "vegan", "vegetarian"],
+        "rating": 4.5,
+        "signature_dishes": ["Pad Thai Noodles", "Yellow Curry"]
+      },
+      {
+        "store_name": "Burma Superstar Clement",
+        "cuisine": "Burmese",
+        "avg_entree_usd": 24,
+        "delivery_minutes": 48,
+        "dietary_tags": ["vegetarian", "vegan"],
+        "rating": 4.7,
+        "signature_dishes": ["Tea Leaf Salad", "Samusa Soup", "Coconut Rice"]
+      }
+    ]
+  }
+}
