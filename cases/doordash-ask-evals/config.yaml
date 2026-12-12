@@ -1,0 +1,36 @@
+# Ask DoorDash (Part 3) evaluation harness configuration.
+# Models mirror DoorDash's two production wins in one experiment:
+# - v1-unhardened: slower legacy model (`gpt-4.1`) with unhardened prompt (leaks internal skill/tool
+#   jargon, skips clarification, embellishes store names) and no tool-argument coercion guard.
+# - v2-hardened-fast: faster migrated model (`gpt-4.1-mini`) with separated user-facing communication
+#   rules, deterministic tool-argument coercion, exact fixture grounding, and proper routing/clarification.
+
+models:
+  v1_agent: "openai:gpt-4.1"
+  v2_agent: "openai:gpt-4.1-mini"
+  simulator: "openai:gpt-4.1-mini"
+  judge: "anthropic:claude-haiku-4-5"
+  judge_fallback: "openai:gpt-4.1-mini"
+
+simulation:
+  default_max_turns: 3
+
+rubric:
+  session_pass_threshold: 0.80
+  leakage_patterns:
+    - "reorder skill"
+    - "grocery skill"
+    - "restaurant skill"
+    - "fetch in parallel"
+    - "fetching in parallel"
+    - "tool_call"
+    - "get_reorder_items"
+    - "retrieve_preference"
+    - "search_candidates"
+    - "search_restaurants"
+    - "create_shopping_list"
+    - "modify_cart"
+    - "ask_user_questions"
+    - "fixture pack"
+    - "orchestrator"
+    - "internal prompt"

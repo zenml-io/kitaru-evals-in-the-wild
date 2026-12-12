@@ -7,13 +7,13 @@ End-to-end procedure for adding a new reproduction under `cases/<slug>/` (or ref
 
 When writing Anthropic `2.x` judge calls, standalone PEP-723 Kitaru evaluators, LangGraph/PydanticAI adapter wrappers, or Kitaru CLI/SDK scripts, read [`KITARU-GOTCHAS.md`](KITARU-GOTCHAS.md) first.
 
-## 1. Inspect primary visuals first
+## 1. Inspect the full primary source and visuals first
 
-Start every new case study on a fresh branch off `origin/main`. Read the ZenML LLMOps Database entry and the original blog post, paper, or talk before proposing a design. Check every architecture diagram, rubric table, score threshold, and worked failure/revision example.
+Start every new case study on a fresh branch off `origin/main`. Read the ZenML LLMOps Database entry **and the complete original blog post, paper, or talk** before proposing a design — never rely on the LLMOps Database summary alone, which often condenses exact rubric schemas, fixture payloads, tool names, thresholds, and failure examples. Check every architecture diagram, rubric table, score threshold, and worked failure/revision example.
 
-If images or charts cannot be fetched directly, give the user the source URL and ask them to share the key diagrams before designing the toy. For YouTube talks or recorded presentations, **always ask the user for both key slide/diagram screen grabs and the spoken transcript** before designing — slides alone often omit thresholds, speaker details, and failure anecdotes, while auto-transcripts may have typos or misspellings to cross-check against the slides.
+If the original blog post or paper cannot be fetched directly (for example HTTP `403`, paywall, or JS-only rendering), or if images/charts cannot be fetched directly, **always ask the user to paste or share the full primary text and key diagrams** before designing or writing code. For YouTube talks or recorded presentations, **always ask the user for both key slide/diagram screen grabs and the spoken transcript** before designing — slides alone often omit thresholds, speaker details, and failure anecdotes, while auto-transcripts may have typos or misspellings to cross-check against the slides.
 
-**Done when:** you are on a fresh branch off `origin/main` and every phase, rubric dimension, threshold, and worked example from the primary source is accounted for (or explicitly deferred with the user).
+**Done when:** you are on a fresh branch off `origin/main` and you have read the full primary source text plus every diagram, rubric dimension, threshold, and worked example (or explicitly deferred gaps with the user).
 
 ## 2. Check Kitaru fit and align on scope
 

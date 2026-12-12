@@ -14,6 +14,7 @@ Each case study lives in its own self-contained folder under `cases/` with its o
 | [openai-it-agent](cases/openai-it-agent/README.md) | OpenAI Internal IT Agent (`@sahkho`, Dec 2026) | Step-sliced `#it-help` tickets + OpenAI Agents SDK harness fixes (`v1` broken callbacks/tools/auth → `v2` clean playbooks/tools) + deterministic handoff/routing scorers + calibrated 3-judge dashboard + Experiment Insight Report | Done |
 | [databricks-genie-evals](cases/databricks-genie-evals/README.md) | Databricks Genie (Oct 2026) | Local SQLite execution parity (`v1` raw SQL vs. `v2` governed Genie Space) + Unity Catalog table ACL & EMEA Row-Level Security + ambiguity/OOD guardrails + LLM-judge positive bias measurement (`kitaru-pydantic-ai`) | Done |
 | [glean-enterprise-search-evals](cases/glean-enterprise-search-evals/README.md) | Glean Search Quality (Nov 2026) | 3-tier enterprise RAG evals (Document Retrieval `Recall@4`/`mAP`/`app:slack` slice + rank-coupled Context Selection + Judge V2 Correctness/Completeness/Citation Precision & uncited Recall) + per-user ACL probes + launch-doc HITL review (`kitaru-langgraph`) | Done |
+| [doordash-ask-evals](cases/doordash-ask-evals/README.md) | DoorDash Engineering (June 2026) | Multi-agent Orchestrator + adaptive multi-turn LLM user simulator + pinned tool fixtures (`__tool_fixture_pack_names`) + criterion-specific Transcript View Builder + eligibility-gated rubrics + judge calibration + 3-version model-migration arc (`kitaru-langgraph`) | Done |
 
 ## Setup
 
