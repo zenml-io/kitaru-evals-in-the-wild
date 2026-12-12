@@ -22,12 +22,16 @@ jobs:
       - name: Set up Python
         run: uv python install 3.12
 
-      - name: Verify every case is listed in root README
+      - name: Verify every case is listed in root README and has a RUN.md
         run: |
           for dir in cases/*/; do
             slug="$(basename "$dir")"
             if ! grep -q "cases/${slug}/README.md" README.md; then
               echo "::error::Case '${slug}' is missing from root README.md"
+              exit 1
+            fi
+            if [ ! -f "${dir}RUN.md" ]; then
+              echo "::error::Case '${slug}' is missing ${dir}RUN.md (required by RUN_WITH_KITARU.md)"
               exit 1
             fi
           done
