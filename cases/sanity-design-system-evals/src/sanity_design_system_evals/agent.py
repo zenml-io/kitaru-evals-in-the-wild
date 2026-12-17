@@ -38,7 +38,6 @@ class TaskRunOutcome:
     task_id: str
     output: str
     lint_report: dict[str, Any]
-    session_id: str | None = None
 
 
 def _extract_task_id(messages: list[ModelMessage]) -> str:

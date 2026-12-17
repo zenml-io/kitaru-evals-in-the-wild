@@ -5,12 +5,12 @@ Case-specific runbook referenced by [`RUN_WITH_KITARU.md`](../../RUN_WITH_KITARU
 ## What this runs
 
 - **Agent (`sanity-design-system-evals`):** PydanticAI agent wrapped with `kitaru-pydantic-ai` (`KitaruAgent`):
-  - `v1` (`v1-prose-docs`): legacy Markdown prose documentation (no tools) — reproduces Sanity's early high prop-hallucination, inline-style, and a11y failure rates.
-  - `v2` (`v2-json-docs`): structured JSON docs (`lookup_component_docs`, `kind: "use-cases"`, no chunks or linting) — isolates doc quality per PJ Onori's *"run documentation tests without chunks and linting so protective tools don't mask doc bugs"* rule.
-  - `v3` (`v3-docs-chunks-lint`): structured JSON docs + MCP-style reusable code chunks (`get_design_chunk`, `kind: "chunk"` with mandatory `agentDocumentBlocks` checklists) + deterministic Sanity UI linter (`lint_sanity_ui_tsx`).
+  - `v1` (`v1-prose-docs`): legacy Markdown prose documentation (no tools).
+  - `v2` (`v2-json-docs`): structured JSON docs (`lookup_component_docs`, `kind: "use-cases"`) + schema guidance (no chunks or linting).
+  - `v3` (`v3-docs-chunks-lint`): structured JSON docs + MCP-style reusable code chunks (`get_design_chunk`, `kind: "chunk"` with mandatory `agentDocumentBlocks` checklists) + deterministic `tree-sitter` TSX linter (`lint_sanity_ui_tsx`).
 - **Evaluators:**
-  - `sanity-design-system-static` (`evaluators/design_system_static.py`): deterministic TSX validator scoring `build_passed`, `hallucinated_prop_count`, `a11y_violation_count`, `a11y_clean`, `inline_style_count`, `no_inline_styles`, `is_responsive`, `placeholder_replaced`, `lint_rounds_used`, and `no_fixes_needed`.
-  - `sanity-design-system-judge` (`evaluators/design_system_judge.py`): cross-provider LLM judge (`anthropic:claude-haiku-4-5`, automatic `openai:gpt-4.1-mini` fallback) scoring `idiomatic_sanity_ui` (1–5), `visual_consistency` (1–5 "eyeball test"), `task_completeness`, and `smoke_detector_category` + `smoke_detector_clean`.
+  - `sanity-design-system-static` (`evaluators/design_system_static.py`): standalone PEP-723 `tree-sitter` TSX AST validator scoring `spec_conformant`, `hallucinated_prop_count`, `a11y_violation_count`, `a11y_clean`, `inline_style_count`, `no_inline_styles`, `is_responsive`, `placeholder_replaced`, `lint_rounds_used`, and `no_fixes_needed`.
+  - `sanity-design-system-judge` (`evaluators/design_system_judge.py`): blind cross-provider LLM judge (`anthropic:claude-haiku-4-5`, configurable via `SANITY_JUDGE_MODEL` or evaluator param `judge_model`, with automatic `openai:gpt-4.1-mini` fallback) scoring `idiomatic_sanity_ui` (1–5), `visual_consistency` (1–5 "eyeball test"), `task_completeness`, and `smoke_detector_category` + `smoke_detector_clean`.
   - Built-ins: `kitaru/cost@1`, `kitaru/latency@1`.
 - **Dataset:** 16 realistic Sanity UI interface tasks in `data/tasks.json`.
   - **Recommended fast live run:** `--limit 4` (~1–2 minutes, pennies in API spend).
@@ -87,8 +87,10 @@ uv run kitaru evaluator register sanity-design-system-judge \
 
 ```bash
 (
+  MAIN_ROOT="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
   set -a
   [ -f ../../.env ] && source ../../.env
+  [ -f "$MAIN_ROOT/.env" ] && source "$MAIN_ROOT/.env"
   set +a
   uv run kitaru worker start --claim agent --claim evaluator --concurrency 4
 ) > /tmp/kitaru-sanity-worker.log 2>&1 &
@@ -97,25 +99,36 @@ WORKER_PID=$!
 
 ## 4. Record baseline `v1` sessions and freeze a Cohort
 
+Choose either the **fast 4-task run** (`--limit 4`, cohort `sanity-ui-4-tasks`) or the **full 16-task run** (omit `--limit`, cohort `sanity-ui-16-tasks`). Pass `--origin recorded` and `--limit "$RUN_COUNT"` so replays from earlier experiments never contaminate the baseline cohort:
+
 ```bash
+# Fast run: RUN_COUNT=4 and add `--limit 4` to run.py; Full run: RUN_COUNT=16 and omit `--limit`
+RUN_COUNT=16
+COHORT_NAME="sanity-ui-${RUN_COUNT}-tasks"
+
 uv run python run.py \
   --mode v1-prose-docs \
-  --agent-version-id "$V1_VERSION_ID"
+  --agent-version-id "$V1_VERSION_ID" \
+  --limit "$RUN_COUNT"
 
-uv run kitaru session list --agent sanity-design-system-evals --output json \
+uv run kitaru session list \
+  --agent sanity-design-system-evals \
+  --origin recorded \
+  --limit "$RUN_COUNT" \
+  --output json \
   | uv run python -c 'import json, sys; items = json.load(sys.stdin)["items"]; print("\n".join(str(s["id"]) for s in items))' \
   > /tmp/sanity-v1-sessions.txt
 
-uv run kitaru cohort create sanity-ui-16-tasks \
+uv run kitaru cohort create "$COHORT_NAME" \
   --agent sanity-design-system-evals \
   --sessions-file /tmp/sanity-v1-sessions.txt \
-  --description "Sanity UI v1 prose-docs baseline across 16 content-interface tasks" \
+  --description "Sanity UI v1 prose-docs baseline across ${RUN_COUNT} content-interface tasks" \
   --output json
 ```
 
 Capture `COHORT_VERSION_ID` from `item.version.id` in the JSON output.
 
-## 5. Create and run the 3-version Experiment (`v1 → v2` docs isolation, then `v1 → v3` chunks + lint)
+## 5. Create and run the 3-version Experiment (`v1 → v2` docs + prompt guidance, then `v1 → v3` chunks + lint)
 
 Pass `--tool-policy '{"default":{"type":"passthrough"}}'` so `v2` and `v3` execute their docs, chunk, and linter tools live during replay:
 
@@ -127,10 +140,10 @@ uv run kitaru experiment create sanity-ui-docs-chunks-lint \
   --evaluator kitaru/cost@1 \
   --evaluator kitaru/latency@1 \
   --tool-policy '{"default":{"type":"passthrough"}}' \
-  --description "Compare v1 prose docs vs. v2 structured JSON docs vs. v3 docs + MCP chunks + TSX lint" \
+  --description "Compare v1 prose docs vs. v2 structured JSON docs + system guidance vs. v3 docs + MCP chunks + TSX lint" \
   --output json
 
-# Run #1: v1 -> v2 (isolate structured JSON docs without chunks/lint)
+# Run #1: v1 -> v2 (structured JSON docs + system guidance without chunks/lint)
 uv run kitaru experiment run start sanity-ui-docs-chunks-lint \
   --cohort-version "$COHORT_VERSION_ID" \
   --agent sanity-design-system-evals@2 \
@@ -151,7 +164,7 @@ uv run kitaru experiment run start sanity-ui-docs-chunks-lint \
 
 ## 6. Create the HITL "Eyeball Test" & Smoke-Detector Investigation
 
-Sanity emphasizes that agent feedback is a smoke detector (not a dentist) and human eyeball review catches visual/copy issues automated checks miss. Queue 4 contrasting sessions from `v2`/`v3`:
+Sanity emphasizes that agent feedback is a smoke detector (not a dentist) and human eyeball review catches visual/copy issues automated checks miss. Queue 4 contrasting sessions from `v2`/`v3` (the questions below work for both the fast 4-task run `ui-01`–`ui-04` and the full 16-task run):
 
 ```bash
 uv run kitaru investigation create sanity-ui-eyeball-review \
@@ -160,11 +173,11 @@ uv run kitaru investigation create sanity-ui-eyeball-review \
   --session "$SESSION_1" \
   --session-question "${SESSION_1}:empty_state=Did v3 replace all empty-state chunk placeholders with editorial-drafts copy?" \
   --session "$SESSION_2" \
-  --session-question "${SESSION_2}:nav_semantics=Did the component use semantic Link for /posts and /media rather than Button?" \
+  --session-question "${SESSION_2}:zero_results=Did v3 build a responsive zero-results media state without inline styles?" \
   --session "$SESSION_3" \
-  --session-question "${SESSION_3}:responsiveness=Did chunks + linting improve responsive layout and spacing rhythm compared with v2 docs-only?" \
+  --session-question "${SESSION_3}:nav_semantics=Did the component use semantic Link for /posts and /media rather than Button?" \
   --session "$SESSION_4" \
-  --session-question "${SESSION_4}:no_chunk_task=On a task without a matching chunk, did v3 follow JSON schema rules without inventing props or clickable Cards?" \
+  --session-question "${SESSION_4}:responsive_stack=Did the header bar stack cleanly across mobile and desktop using responsive array props?" \
   --output json
 ```
 

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-# Exact Sanity UI component specification used by both v2/v3 docs tools and deterministic linting.
+# Synthetic Sanity UI component specification modeled on Sanity's published JSON schema examples
+# (`button-use-case.json` and `empty-state.json`), shared by v2/v3 docs tools and deterministic linting.
 VALID_TONES = ("default", "transparent", "primary", "positive", "caution", "critical")
 VALID_MODES = ("default", "ghost", "bleed")
 VALID_ALIGN = ("flex-start", "center", "flex-end", "stretch", "baseline")

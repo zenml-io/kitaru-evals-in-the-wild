@@ -55,7 +55,6 @@ def load_env() -> None:
 
 class ModelsConfig(BaseModel):
     agent: str = "openai:gpt-4.1-mini"
-    judge: str = "anthropic:claude-haiku-4-5"
 
 
 class SanityEvalConfig(BaseModel):

@@ -1,6 +1,6 @@
 models:
   agent: openai:gpt-4.1-mini
-  judge: anthropic:claude-haiku-4-5
+  # Judge model is configured via evaluator param `judge_model` or `SANITY_JUDGE_MODEL` (default: anthropic:claude-haiku-4-5).
 
 prompts:
   v1-prose-docs: |

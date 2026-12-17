@@ -2,9 +2,10 @@
 # requires-python = ">=3.11"
 # dependencies = ["anthropic>=0.40", "openai>=2", "pydantic>=2"]
 # ///
-"""Sanity design-system LLM-as-a-Judge evaluator ("eyeball test" + smoke-detector taxonomy).
+"""Blind Sanity design-system LLM-as-a-Judge evaluator ("eyeball test" + smoke-detector taxonomy).
 
-Complements deterministic static TSX checks with cross-provider visual/idiomatic grading:
+Grades ONLY the UI task prompt and the extracted TSX component (never tool-call history or
+agent feedback prose) so the judge cannot infer which agent version (`v1`/`v2`/`v3`) produced it:
 - idiomatic_sanity_ui (1-5 rating; pass >= 4)
 - visual_consistency (1-5 rating; pass >= 4 — mirrors PJ Onori's "eyeball test")
 - task_completeness (bool)
@@ -13,15 +14,18 @@ Complements deterministic static TSX checks with cross-provider visual/idiomatic
 
 import json
 import os
+import re
 from typing import Any, Literal
 
 from kitaru.task.evaluator import EvaluationResult, SessionView
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 DESCRIPTION = (
-    "Sanity UI LLM judge: grades idiomatic design-system usage (1-5), visual consistency (1-5), "
+    "Blind Sanity UI LLM judge: grades extracted TSX for idiomatic usage (1-5), visual consistency (1-5), "
     "task completeness, and primary failure symptom ('smoke detector' category)."
 )
+
+_CODE_FENCE_RE = re.compile(r"```([a-zA-Z0-9_-]*)\s*\n(.*?)```", re.DOTALL)
 
 
 class DesignSystemVerdict(BaseModel):
@@ -85,15 +89,18 @@ class DesignSystemVerdict(BaseModel):
 
 
 SYSTEM_PROMPT = (
-    "You are a senior design-systems reviewer grading React/TypeScript components written with Sanity UI (`@sanity/ui`).\n"
+    "You are a senior design-systems reviewer grading React/TypeScript components written against this "
+    "Sanity UI (`@sanity/ui`) specification.\n"
     "Evaluate the generated TSX against the user's UI task prompt.\n\n"
-    "Sanity UI ground rules:\n"
+    "Specification ground rules:\n"
     "- Valid tones are ONLY: default, transparent, primary, positive, caution, critical (NEVER success, warning, danger, error).\n"
-    "- Valid Button modes are: default, ghost, bleed (NEVER variant='outlined'/'primary'). `<Button text=\"...\" tone=\"primary\" />` is the official Sanity UI label prop — do NOT penalize `text=` on `<Button>`.\n"
+    "- Valid Button modes are: default, ghost, bleed (NEVER variant='outlined'/'primary'). "
+    "`<Button text=\"...\" tone=\"primary\" />` is the official label prop in this spec — do NOT penalize `text=` on `<Button>`.\n"
+    "- `Select`, `TextInput`, and `TextArea` accept `padding` and `fontSize` in this spec.\n"
     "- Navigation between routes MUST use `<Link href=...>` (NOT `<Button href=...>` or `<Button onClick={navigate}>`).\n"
     "- Stack uses `space`, Flex/Grid use `gap`, and responsive layouts use array syntax like `columns={[1, 2, 3]}`, "
     "`direction={['column', 'row']}`, `padding={[3, 4]}`.\n"
-    "- Avoid inline `style={{...}}` in favor of Sanity UI props.\n"
+    "- Avoid inline `style={...}` in favor of Sanity UI props.\n"
     "- Icon-only `<Button>`, `<TextInput>`, `<TextArea>`, `<Select>`, and `<Switch>` require `aria-label`; "
     "`<img>` requires `alt`; `<Card>`/`<Box>` must not have `onClick`; `<Dialog>` requires `id` and `header`; "
     "`<Tab>`/`<TabPanel>` require matching `id`, `aria-controls`, `aria-labelledby`.\n"
@@ -101,7 +108,7 @@ SYSTEM_PROMPT = (
     "'Field Label', 'Tab One' must be replaced with task-specific copy.\n\n"
     "Scoring (`idiomatic_sanity_ui` and `visual_consistency`, 1-5):\n"
     "- 5: Clean, idiomatic, responsive, accessible, zero inline styles, all requested elements complete.\n"
-    "- 4: Solid and buildable with only a tiny stylistic imperfection.\n"
+    "- 4: Solid and conformant with only a tiny stylistic imperfection.\n"
     "- 3: Works conceptually but misses responsiveness or has minor prop/a11y roughness.\n"
     "- 2: Multiple hallucinated props, inline style hacks, or missing accessibility semantics.\n"
     "- 1: Broken/unidiomatic or misses core prompt requirements.\n\n"
@@ -115,7 +122,24 @@ def _flatten(value: Any) -> str:
         return ""
     if isinstance(value, str):
         return value
+    if isinstance(value, dict):
+        for key in ("output", "result", "text", "content"):
+            if isinstance(value.get(key), str):
+                return str(value[key])
     return json.dumps(value, default=str)
+
+
+def _extract_tsx(raw: str) -> str:
+    matches = list(_CODE_FENCE_RE.finditer(raw))
+    for m in matches:
+        if "@sanity/ui" in m.group(2):
+            return m.group(2).strip()
+    for m in matches:
+        if m.group(1).lower() in {"tsx", "jsx", "typescript", "ts"}:
+            return m.group(2).strip()
+    if matches:
+        return matches[0].group(2).strip()
+    return raw.strip()
 
 
 def _resolve_model_spec(raw_spec: str) -> str:
@@ -189,15 +213,10 @@ def evaluate(session: SessionView, **params: Any) -> list[EvaluationResult]:
             os.environ.get("SANITY_JUDGE_MODEL", "anthropic:claude-haiku-4-5"),
         )
     )
-    tools_used = [
-        (node.tool_name or node.name or "").strip()
-        for node in session.nodes
-        if (node.tool_name or "").strip()
-    ]
+    tsx_only = _extract_tsx(_flatten(session.session.outputs))
     user = (
         f"UI TASK PROMPT:\n{_flatten(session.session.inputs)}\n\n"
-        f"TOOLS CALLED BY AGENT ({len(tools_used)}): {', '.join(tools_used) or 'none'}\n\n"
-        f"AGENT OUTPUT (TSX + AGENT FEEDBACK):\n{_flatten(session.session.outputs)}"
+        f"GENERATED TSX COMPONENT:\n```tsx\n{tsx_only}\n```"
     )
     verdict = _call_judge(model_spec, user)
     is_clean = verdict.smoke_detector_category == "clean"
