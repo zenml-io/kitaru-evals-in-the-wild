@@ -89,7 +89,7 @@ SYSTEM_PROMPT = (
     "Evaluate the generated TSX against the user's UI task prompt.\n\n"
     "Sanity UI ground rules:\n"
     "- Valid tones are ONLY: default, transparent, primary, positive, caution, critical (NEVER success, warning, danger, error).\n"
-    "- Valid Button modes are: default, ghost, bleed (NEVER variant='outlined'/'primary').\n"
+    "- Valid Button modes are: default, ghost, bleed (NEVER variant='outlined'/'primary'). `<Button text=\"...\" tone=\"primary\" />` is the official Sanity UI label prop — do NOT penalize `text=` on `<Button>`.\n"
     "- Navigation between routes MUST use `<Link href=...>` (NOT `<Button href=...>` or `<Button onClick={navigate}>`).\n"
     "- Stack uses `space`, Flex/Grid use `gap`, and responsive layouts use array syntax like `columns={[1, 2, 3]}`, "
     "`direction={['column', 'row']}`, `padding={[3, 4]}`.\n"

@@ -129,6 +129,7 @@ def _extract_tsx(raw: str) -> str:
 def _parse_tag_props(attr_str: str) -> list[tuple[str, str | None, str | None]]:
     if not attr_str:
         return []
+    attr_str = re.sub(r"/\*.*?\*/", " ", attr_str, flags=re.DOTALL)
     props: list[tuple[str, str | None, str | None]] = []
     pos = 0
     n = len(attr_str)

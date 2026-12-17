@@ -44,7 +44,28 @@ flowchart LR
 
 ## Observed Kitaru results
 
-> Live Kitaru `0.31.0` run in progress — observed tables will be populated immediately after Experiment Runs #1 and #2 complete.
+All runs below executed live against a hosted Kitaru `0.31.0` workspace with a local worker (`kitaru worker start --claim agent --claim evaluator --concurrency 4`), using `openai:gpt-4.1-mini` via `kitaru-pydantic-ai` (`KitaruAgent`) for the coding agent and `anthropic:claude-haiku-4-5` for the cross-provider eyeball-test judge. Both Experiment runs replayed the same frozen 16-task Cohort (`sanity-ui-16-tasks@1`) with **32/32 paired replays completed and 0 failures**.
+
+| Metric | `v1-prose-docs` | `v2-json-docs` (isolated) | `v3-docs-chunks-lint` |
+|---|---:|---:|---:|
+| `build_passed` ↑ | 0.0% (0/16) | 31.2% (5/16) | **68.8% (11/16)** |
+| `hallucinated_prop_count` ↓ (mean/task) | 7.88 | 2.75 | **1.19** (-85%) |
+| `a11y_violation_count` ↓ (mean/task) | 0.44 | **0.06** | **0.06** (-86%) |
+| `inline_style_count` ↓ (mean/task) | 2.88 | 0.94 | **0.38** (-87%) |
+| `no_inline_styles` ↑ | 12.5% (2/16) | 56.2% (9/16) | **75.0% (12/16)** |
+| `is_responsive` ↑ | 25.0% (4/16) | **100.0% (16/16)** | **100.0% (16/16)** |
+| `no_fixes_needed` ↑ | 0.0% (0/16) | 31.2% (5/16) | **62.5% (10/16)** |
+| `idiomatic_sanity_ui` ↑ (1–5 judge; `% >= 4`) | 2.69 (18.8%) | 3.44 (56.2%) | **3.81 (68.8%)** |
+| `visual_consistency` ↑ (1–5 eyeball judge; `% >= 4`) | 3.31 (43.8%) | 3.75 (56.2%) | **4.06 (81.2%)** |
+| `smoke_detector_clean` ↑ (LLM judge) | 6.2% (1/16) | 43.8% (7/16) | **56.2% (9/16)** |
+| `cost` (`kitaru/cost`, mean per session) | **$0.00124** | $0.00282 (+127%) | $0.00332 (+168%) |
+| `latency_seconds` (`kitaru/latency`, mean) | **12.21 s** | 17.31 s (+42%) | 17.42 s (+43%) |
+
+What inspecting the live Kitaru traces surfaced beyond the headline progression:
+
+1. **Sanity's token-cost paradox showed up verbatim:** Adding tool-delivered JSON schemas (`v2`, `$0.00282`, `+127%`) and MCP chunks + linting (`v3`, `$0.00332`, `+168%`) increased per-run token cost compared with legacy prose (`v1`, `$0.00124`) while eliminating **85%** of hallucinated props (`7.88 → 1.19`), **87%** of inline styles (`2.88 → 0.38`), and lifting eyeball visual consistency from `43.8%` to `81.2%`.
+2. **All 5 remaining `v3` build failures happened when the agent skipped calling `lint_sanity_ui_tsx`:** Even with an explicit prompt rule to lint before returning, `gpt-4.1-mini` skipped the linter on `12/16` tasks (`7/12` built, `5/12` failed on `ui-07`, `ui-08`, `ui-09`, `ui-14`, `ui-15`). On the `4/16` tasks where it *did* call `lint_sanity_ui_tsx` (`ui-02`, `ui-03`, `ui-10`, `ui-16`), build success was **100% (4/4)**—directly mirroring PJ Onori's finding that agent-invoked linting is spotty unless enforced in code.
+3. **Reading raw traces caught two real evaluator bugs (fixed after Run #2):** On `ui-15`, the model placed a JSX comment (`/* No onClick to keep card accessible */`) inside `<Card ...>`, which the original regex parsed as invalid props; and on `ui-01`/`ui-02`, Haiku 4.5 falsely penalized Sanity UI's official `<Button text="..." />` prop as `hallucinated_prop`. Both bugs are documented in the attached Experiment Insight Report (`kitaru-insights-sanity-ui-docs-chunks-lint`), queued in HITL Investigation `sanity-ui-eyeball-review`, and fixed in `linter.py`, `evaluators/design_system_static.py`, and `evaluators/design_system_judge.py`.
 
 ## Quickstart
 

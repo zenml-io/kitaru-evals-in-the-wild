@@ -78,6 +78,7 @@ def _parse_tag_props(attr_str: str) -> list[tuple[str, str | None, str | None]]:
     """Return list of (prop_name, string_val, expr_val) from a JSX opening tag's attribute string."""
     if not attr_str:
         return []
+    attr_str = re.sub(r"/\*.*?\*/", " ", attr_str, flags=re.DOTALL)
     props: list[tuple[str, str | None, str | None]] = []
     pos = 0
     n = len(attr_str)
