@@ -11,7 +11,7 @@ Concrete runtime quirks observed while building live case studies against Kitaru
 
 ## Kitaru workers and standalone evaluators
 
-- **Hosted Kitaru executes nothing locally:** always run `kitaru worker start --concurrency 4` with API keys exported in the shell when executing experiments or evaluators against a cloud workspace.
+- **Hosted Kitaru executes nothing locally:** always run `kitaru worker start --claim agent --claim evaluator --concurrency 4` with API keys exported in the shell when executing experiments or evaluators against a cloud workspace. **Kitaru `0.31.0+` change:** `kitaru worker start` defaults `--claim` to `evaluator`, `importer`, and `analyzer` only (`agent` replay claims are now opt-in), so always pass `--claim agent --claim evaluator` when running Experiments!
 - **Isolated `uv` execution:** uploaded evaluator scripts must declare PEP-723 headers (`# /// script ... # ///`) and avoid importing from `src/<package>/`. Validate every script with `uv run kitaru evaluator test <script> --entrypoint evaluate`.
 - **`str` evaluation aggregates bug (`zenml-io/kitaru#1667`):** `experiment_runs.get_evaluation_aggregates()` returns `value_counts: null` for `str` evaluations. Pair categorical `str` verdicts with `bool` pass metrics (or compute exact counts from per-session evaluations).
 

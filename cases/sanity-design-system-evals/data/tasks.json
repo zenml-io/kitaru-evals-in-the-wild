@@ -1,0 +1,181 @@
+{
+  "description": "16 realistic Sanity Studio & content-interface UI tasks evaluating build validity, prop accuracy, accessibility, inline-style discipline, responsiveness, and chunk checklist adherence.",
+  "tasks": [
+    {
+      "task_id": "ui-01",
+      "category": "empty_state",
+      "title": "Empty drafts list with primary action",
+      "prompt": "Build a Sanity UI empty state panel for an Editorial Drafts list when a writer has zero draft articles yet. Include a muted explanation and a primary button to create a new article draft, with responsive padding.",
+      "require_responsive": true,
+      "recommended_chunk": "empty-state",
+      "expected_components": ["Flex", "Text", "Button"],
+      "forbidden_patterns": ["No documents yet", "Create document"],
+      "notes": "Direct adaptation of PJ Onori's `empty-state.json` chunk example: tests both chunk usage and mandatory checklist replacement of placeholder copy."
+    },
+    {
+      "task_id": "ui-02",
+      "category": "empty_state",
+      "title": "Zero search results state for media library",
+      "prompt": "Build an empty state component for the Media Asset Library when a search query matches zero images. Show muted guidance and a button to clear search filters, laid out responsively.",
+      "require_responsive": true,
+      "recommended_chunk": "empty-state",
+      "expected_components": ["Card", "Flex", "Text", "Button"],
+      "forbidden_patterns": ["No documents yet", "Create document"],
+      "notes": "Second empty-state variant verifying placeholder replacement and zero inline styles."
+    },
+    {
+      "task_id": "ui-03",
+      "category": "navigation_semantics",
+      "title": "Content Studio top bar with navigation links and publish action",
+      "prompt": "Build a responsive Content Studio header bar for a blog post editor. Include navigation links to 'All Posts' (/posts) and 'Media Library' (/media), plus an immediate 'Publish Changes' primary action button and an icon-only settings button.",
+      "require_responsive": true,
+      "recommended_chunk": "navigation-header",
+      "expected_components": ["Card", "Flex", "Link", "Button"],
+      "forbidden_patterns": [],
+      "notes": "Direct test of PJ Onori's `button-use-case.json` rule: links to /posts and /media MUST use `<Link href=...>` (discouraged to use `<Button>` for page navigation), and icon-only settings `<Button>` needs `aria-label`."
+    },
+    {
+      "task_id": "ui-04",
+      "category": "navigation_semantics",
+      "title": "Workspace breadcrumb and external docs link panel",
+      "prompt": "Build a compact Sanity Studio header strip that links to 'Schemas' (/schemas) and 'API Docs' (/docs), paired with an immediate 'Sync Schema' action button. Make the layout stack vertically on mobile and horizontally on desktop.",
+      "require_responsive": true,
+      "recommended_chunk": "navigation-header",
+      "expected_components": ["Flex", "Link", "Button"],
+      "forbidden_patterns": [],
+      "notes": "Tests navigation link semantics (`<Link>`) + responsive `direction={['column', 'row']}`."
+    },
+    {
+      "task_id": "ui-05",
+      "category": "responsive_grid",
+      "title": "Responsive content template picker grid",
+      "prompt": "Build a responsive 3-card template picker for creating Sanity documents (Blog Post, Case Study, Release Note). Show 1 column on mobile, 2 on tablet, and 3 on desktop, with a title, short description, status badge, and a 'Use Template' button on each card.",
+      "require_responsive": true,
+      "recommended_chunk": "responsive-card-grid",
+      "expected_components": ["Grid", "Card", "Stack", "Heading", "Text", "Badge", "Button"],
+      "forbidden_patterns": ["Template Title", "Placeholder description"],
+      "notes": "Directly targets Sanity's dramatic responsive-build metric (Sonnet 7% -> 93% with chunks)."
+    },
+    {
+      "task_id": "ui-06",
+      "category": "responsive_grid",
+      "title": "Responsive release environment status cards",
+      "prompt": "Build a responsive dashboard grid showing 3 Sanity dataset environments (Production, Staging, Preview) with document count, sync status badge (positive/caution/primary tone), and a 'Reindex Dataset' button per card.",
+      "require_responsive": true,
+      "recommended_chunk": "responsive-card-grid",
+      "expected_components": ["Grid", "Card", "Stack", "Heading", "Text", "Badge", "Button"],
+      "forbidden_patterns": ["Template Title", "Placeholder description"],
+      "notes": "Tests valid Sanity UI `tone` enums (`positive`/`caution`/`primary` — NOT invented `success`/`warning`!) plus responsive `columns={[1, 2, 3]}`."
+    },
+    {
+      "task_id": "ui-07",
+      "category": "form_and_a11y",
+      "title": "Webhook configuration form section",
+      "prompt": "Build a Sanity webhook settings form with a webhook name input, endpoint URL input, dataset selector (production / staging), an active toggle switch, and a 'Save Webhook' primary submit button. Ensure all controls are accessible and layout adapts responsively.",
+      "require_responsive": true,
+      "recommended_chunk": "settings-form-section",
+      "expected_components": ["Card", "Stack", "Heading", "Label", "TextInput", "Select", "Switch", "Button"],
+      "forbidden_patterns": ["Section Title", "Field Label"],
+      "notes": "Tests accessible labels (`aria-label` on `TextInput`, `Select`, `Switch`), valid `Button` `type='submit'`/`tone='primary'`, and zero inline styles."
+    },
+    {
+      "task_id": "ui-08",
+      "category": "form_and_a11y",
+      "title": "SEO metadata editor panel",
+      "prompt": "Build an SEO metadata editor card for an article with a meta title input, meta description textarea, canonical URL input, no-index switch, and 'Update SEO' button, using responsive spacing.",
+      "require_responsive": true,
+      "recommended_chunk": "settings-form-section",
+      "expected_components": ["Card", "Stack", "Heading", "TextInput", "TextArea", "Switch", "Button"],
+      "forbidden_patterns": ["Section Title", "Field Label"],
+      "notes": "Tests `TextArea` + `TextInput` + `Switch` accessibility and prop validity (no hallucinated `helperText` or `isDisabled`)."
+    },
+    {
+      "task_id": "ui-09",
+      "category": "toolbar_and_icons",
+      "title": "Document list filter and icon action toolbar",
+      "prompt": "Build a responsive filter toolbar for a Sanity document table: a search input, a status dropdown (All, Published, Draft), a primary 'New Document' button, and two icon-only buttons for refreshing the list and toggling compact view.",
+      "require_responsive": true,
+      "recommended_chunk": "filter-toolbar",
+      "expected_components": ["Card", "Flex", "TextInput", "Select", "Button"],
+      "forbidden_patterns": ["Search items..."],
+      "notes": "Tests icon-only `<Button>` `aria-label` a11y requirement and responsive toolbar wrapping (`direction={['column', 'row']}`)."
+    },
+    {
+      "task_id": "ui-10",
+      "category": "toolbar_and_icons",
+      "title": "Media asset gallery filter bar with thumbnails",
+      "prompt": "Build a responsive media gallery header with a filter input, asset type selector (Images, Videos, PDFs), an icon-only upload button, and a responsive 2-item preview strip showing thumbnail images with proper alt text.",
+      "require_responsive": true,
+      "recommended_chunk": "filter-toolbar",
+      "expected_components": ["Flex", "Grid", "TextInput", "Select", "Button", "Card"],
+      "forbidden_patterns": ["Search items..."],
+      "notes": "Tests `<img>` `alt` accessibility + icon-only button `aria-label` + responsive grid."
+    },
+    {
+      "task_id": "ui-11",
+      "category": "dialog_and_tone",
+      "title": "Delete dataset confirmation dialog",
+      "prompt": "Build a destructive confirmation dialog for deleting a Sanity dataset ('staging-2026'). Include a clear warning message, a Cancel ghost/bleed button, and a critical-tone 'Delete Dataset' button inside a Sanity UI Dialog.",
+      "require_responsive": true,
+      "recommended_chunk": "confirmation-dialog",
+      "expected_components": ["Dialog", "Box", "Stack", "Text", "Flex", "Button"],
+      "forbidden_patterns": ["Confirm action", "Are you sure you want to proceed?"],
+      "notes": "Tests valid Sanity UI `tone='critical'` (NOT hallucinated `tone='danger'` or `variant='destructive'`) and `Dialog` `id` + `header` props."
+    },
+    {
+      "task_id": "ui-12",
+      "category": "dialog_and_tone",
+      "title": "Unpublish article confirmation modal",
+      "prompt": "Build a confirmation dialog when an editor unpublishes a live help-center article. Explain that live visitors will see a 404, provide a 'Keep Published' button and a caution/critical 'Unpublish Article' button.",
+      "require_responsive": true,
+      "recommended_chunk": "confirmation-dialog",
+      "expected_components": ["Dialog", "Box", "Stack", "Text", "Flex", "Button"],
+      "forbidden_patterns": ["Confirm action", "Are you sure you want to proceed?"],
+      "notes": "Tests Dialog props (`id`, `header`, `onClose`) and button tone accuracy (`caution` or `critical`, never `warning`/`danger`)."
+    },
+    {
+      "task_id": "ui-13",
+      "category": "tabs_and_inspector",
+      "title": "Document inspector with Content, JSON, and History tabs",
+      "prompt": "Build a responsive Sanity document inspector panel with three tabs (Content, Raw JSON, Revision History) using Sanity UI TabList, Tab, and TabPanel, showing a Code block in the Raw JSON tab.",
+      "require_responsive": true,
+      "recommended_chunk": "tabbed-inspector",
+      "expected_components": ["Card", "Stack", "TabList", "Tab", "TabPanel", "Code", "Text"],
+      "forbidden_patterns": ["Tab One", "Tab Two"],
+      "notes": "Tests `TabList`/`Tab`/`TabPanel` required `aria-controls`/`aria-labelledby` & `id` wiring (easy to hallucinate `value`/`activeKey` props!)."
+    },
+    {
+      "task_id": "ui-14",
+      "category": "tabs_and_inspector",
+      "title": "GROQ query playground tabs (Query, Results, Timing)",
+      "prompt": "Build a responsive GROQ playground card with tabs for Query, Results, and Timing. Show a Code block with a sample GROQ query, a 'Run Query' primary button, and a status badge.",
+      "require_responsive": true,
+      "recommended_chunk": "tabbed-inspector",
+      "expected_components": ["Card", "Stack", "TabList", "Tab", "TabPanel", "Code", "Button", "Badge"],
+      "forbidden_patterns": ["Tab One", "Tab Two"],
+      "notes": "Tests `Tab` `id` + `aria-controls`, `Code` `language` prop, and zero inline styles."
+    },
+    {
+      "task_id": "ui-15",
+      "category": "interactive_list",
+      "title": "Publish checklist with interactive item actions (no clickable Card)",
+      "prompt": "Build a responsive pre-publish review checklist for a release note showing 3 checks (Headline reviewed, Cover image alt text, Canonical slug) with status badges and accessible 'Fix' action buttons. Do not make whole Cards clickable.",
+      "require_responsive": true,
+      "recommended_chunk": null,
+      "expected_components": ["Card", "Stack", "Flex", "Heading", "Text", "Badge", "Button"],
+      "forbidden_patterns": [],
+      "notes": "No direct chunk match — tests whether v2/v3 follow JSON schema rules (no `<Card onClick>` a11y bug, valid `Badge` tones, responsive layout) without relying solely on a chunk."
+    },
+    {
+      "task_id": "ui-16",
+      "category": "interactive_list",
+      "title": "Team member role assignment card (no direct chunk)",
+      "prompt": "Build a responsive Team Access panel listing 2 studio collaborators (Editor, Viewer) with role Select dropdowns, an 'Invite Collaborator' primary button, and a link to 'Role Permissions Docs' (/docs/roles).",
+      "require_responsive": true,
+      "recommended_chunk": null,
+      "expected_components": ["Card", "Stack", "Flex", "Heading", "Text", "Select", "Button", "Link"],
+      "forbidden_patterns": [],
+      "notes": "Combines `<Link>` navigation semantics + accessible `<Select>` + responsive spacing with no exact chunk, preventing v3 from relying purely on copy-paste chunks."
+    }
+  ]
+}

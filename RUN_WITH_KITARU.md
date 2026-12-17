@@ -156,10 +156,10 @@ Follow `cases/<case-slug>/RUN.md` step-by-step:
 
 1. Run `uv sync` inside `cases/<case-slug>/`.
 2. Register the case's agent versions and standalone PEP-723 evaluators.
-3. **Start a local Kitaru worker with API keys exported in its environment** (hosted Kitaru does not execute custom evaluators or local agent replays server-side):
+3. **Start a local Kitaru worker with API keys exported in its environment** (hosted Kitaru does not execute custom evaluators or local agent replays server-side; on Kitaru `0.31.0+`, pass `--claim agent --claim evaluator` because agent replay claims are opt-in):
    ```bash
    set -a && source ../../.env && set +a
-   uv run kitaru worker start --concurrency 4
+   uv run kitaru worker start --claim agent --claim evaluator --concurrency 4
    ```
    Run this in the background and record its PID so you can stop it cleanly at the end.
 4. Record the baseline sessions, freeze the Cohort (reading `cohort_version.id` directly from the JSON response), create and run the Experiment (`--wait`), and create the human-audit Investigation.
