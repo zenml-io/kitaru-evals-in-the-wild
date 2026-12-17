@@ -62,3 +62,4 @@ jobs:
           (cd cases/openai-it-agent && uv run python run.py --mode v1-legacy-harness --mock --no-record && uv run python run.py --mode v2-clean-harness --mock --no-record && uv run python run.py --calibrate-judge --mock)
           (cd cases/glean-enterprise-search-evals && uv run python run.py --mode v1-legacy-search --mock --no-record && uv run python run.py --mode v2-enterprise-search --mock --no-record)
           (cd cases/doordash-ask-evals && uv run python run.py --mode v1-unhardened --mock --no-record && uv run python run.py --mode v2-hardened-fast --mock --no-record && uv run python run.py --calibrate-judge --mock)
+          (cd cases/sanity-design-system-evals && uv run python run.py --mode v1-prose-docs --mock --no-record && uv run python run.py --mode v2-json-docs --mock --no-record && uv run python run.py --mode v3-docs-chunks-lint --mock --no-record)
