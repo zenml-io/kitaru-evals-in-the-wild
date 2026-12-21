@@ -1,11 +1,11 @@
 # Kitaru & SDK Gotchas
 
-Concrete runtime quirks observed while building live case studies against Kitaru `0.28.x`, Anthropic SDK `2.x`, LangGraph, and PydanticAI.
+Concrete runtime quirks observed while building live case studies with Kitaru, Anthropic SDK `2.x`, LangGraph, and PydanticAI. Each case's `uv.lock` records the Kitaru version it ran on; recheck a quirk when your version differs.
 
 ## Anthropic SDK `2.x` (`anthropic>=2`)
 
 - **No `temperature` parameter:** `Messages.create()` rejects `temperature`. Omit it on all Anthropic calls.
-- **Use native `tool_choice` for structured outputs:** prompting Claude to emit raw JSON from a schema in system text can cause it to echo the JSON Schema (`{"properties": ...}`). Pass `tools=[{"name": tool_name, "input_schema": schema.model_json_schema(), ...}]` with `tool_choice={"type": "tool", "name": tool_name}` and `max_tokens >= 3000` (use `4096` for multi-criterion judges or reflectors).
+- **Use native `tool_choice` for structured outputs:** prompting Claude to emit raw JSON from a schema in system text can cause it to echo the JSON Schema (`{"properties": ...}`). Pass `tools=[{"name": tool_name, "input_schema": schema.model_json_schema(), ...}]` with `tool_choice={"type": "tool", "name": tool_name}` and `max_tokens >= 3000` (use `4096` for multi-criterion judges or reflectors). Forced `tool_choice` works on the `claude-haiku-4-5` judges used here but returns a 400 on Opus 5.5+, Sonnet 5.5+, and Fable 5.1+; on those models use structured outputs (`output_config.format`) instead.
 - **Narrow content blocks for `ty`:** check `block.type == "tool_use"` or `block.type == "text"` directly (rather than `getattr(block, "type", "")`) so `ty` narrows the union and accepts `block.name`, `block.input`, and `block.text`.
 - **Add 1 validation retry + tolerant validators:** catch `pydantic.ValidationError` (not bare `Exception`) and retry once; coerce scalar strings to `list[str]` on free-form suggestion fields when needed.
 
@@ -29,7 +29,7 @@ Concrete runtime quirks observed while building live case studies against Kitaru
 ## Agent adapters
 
 - **`kitaru-langgraph`:**
-  - Latest PyPI version tested: `kitaru-langgraph>=0.4.0`.
+  - Latest PyPI version tested: `kitaru-langgraph>=0.5.0`.
   - LangGraph requires the injected `RunnableConfig` parameter on node functions to be named `config`.
   - Direct compiled `StateGraph` wrappers record full node traces and support version-to-version cohort replay; in-experiment prompt/model overrides require `KitaruGraphRunner.from_agent_factory(...)`.
 - **`kitaru-pydantic-ai`:**
