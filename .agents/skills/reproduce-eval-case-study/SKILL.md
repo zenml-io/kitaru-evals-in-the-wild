@@ -20,9 +20,9 @@ If the original blog post or paper cannot be fetched directly (for example HTTP 
 Before writing code, align with the user on four decisions:
 
 1. **Agent framework:** vary frameworks across cases (e.g., LangGraph, PydanticAI, OpenAI Agents SDK, Claude Agent SDK) so the repo exercises different Kitaru adapters.
-2. **Model pairing:** use cheap live models by default (`openai:gpt-4.1-mini` generator paired with `anthropic:claude-haiku-4-5` judge when the original team separates generator and judge) plus a key-free `--mock` mode.
+2. **Model pairing:** use cheap live models by default, plus a key-free `--mock` mode. Most existing cases pair an `openai:gpt-4.1-mini` generator with an `anthropic:claude-haiku-4-5` judge; when refreshing a case, keep the models its `config.py` sets so results stay comparable. For a new case, check which cheap models are current before proposing a pair. Split generator and judge when the original team does.
 3. **Experiment comparison:** name the exact `v1` baseline vs. `v2` candidate change (or multi-version progression) the Kitaru Experiment measures.
-4. **Kitaru capability gate:** if the source architecture depends on capabilities Kitaru does not yet natively support — such as adaptive multi-turn user simulation, repeated stochastic pass@k trials, cross-session memory replay, or coding-agent harnesses without a Kitaru adapter/trace capture (e.g., Codex, OpenCode, or Pi, unlike Claude Agent SDK) — stop and discuss the trade-off with the user before writing code.
+4. **Kitaru capability gate:** if the source architecture depends on capabilities Kitaru does not yet natively support — such as adaptive multi-turn user simulation that cannot run inside the agent's own graph (`cases/doordash-ask-evals` runs its simulated shopper as a LangGraph node), repeated stochastic pass@k trials, cross-session memory replay, or coding-agent harnesses without a Kitaru adapter/trace capture (e.g., Codex, OpenCode, or Pi, unlike Claude Agent SDK) — stop and discuss the trade-off with the user before writing code.
 
 **Done when:** the user has confirmed scope, framework, model pairing, and the Experiment hypothesis.
 
